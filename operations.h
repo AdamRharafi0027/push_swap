@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:28:14 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/19 10:10:45 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/19 20:37:08 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,8 @@ void	sa(t_stack *stackA);
 void	sb(t_stack *stackB);
 void	ss(t_stack *stackA, t_stack *stackB);
 // =========== PUSH OPERATORS =========== //
+void	pa(t_stack *stackB, t_stack *stackA);
+void	pb(t_stack *stackA, t_stack *stackB);
+// =========== ROTATION OPERATORS =========== //
 
 #endif
