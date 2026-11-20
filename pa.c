@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:22:39 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/19 20:33:35 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/20 07:00:10 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	pa(t_stack *stackB, t_stack *stackA)
 {
 	t_node	*node1; // node 1 of B
-	
+
 	if (!stackB || !stackB->top)
 	{
 		ft_printf("Error in line 19: pa.c\n");
