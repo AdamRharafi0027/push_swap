@@ -6,31 +6,55 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 10:33:41 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 11:58:32 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int is_duplicated(t_stack *stackA, int stackSize)
+int is_duplicated(t_stack *stackA)
 {
-	int		i;
 	t_node	*node;
 	t_node	*current;
 
-	i = 0;
+	if (!stackA)
+		return (0);
 	node = stackA->top;
-	while (stackSize)
+	while (node)
 	{
-		current = node->num;
-		while ()
+		current = node->next;
+		while (current)
 		{
-
+			if (node->num == current->num)
+				return (1);
+			current = current->next;
 		}
-		stackSize--;
+		node = node->next;
 	}
-
+	return (0);
 }
+// static int is_duplicated(t_stack *stackA)
+// {
+//     t_node  *node;
+//     t_node  *current;
+
+//     if (!stackA)
+//         return (0);
+
+//     node = stackA->top;
+//     while (node)
+//     {
+//         current = node->next;
+//         while (current)
+//         {
+//             if (node->num == current->num)
+//                 return (1);
+//             current = current->next;
+//         }
+//         node = node->next;
+//     }
+//     return (0);
+// }
 
 static int	ft_atoi_checker(char *to_atoi)
 {
@@ -80,8 +104,5 @@ t_stack	*parsing(char *argv, t_stack *stackA)
 	{
 		create_stack(stackA, (int)ft_atoi(argv));
 	}
-	// else {
-	// 	create_stack(stackA, 4);
-	// }
 	return (stackA);
 }

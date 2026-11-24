@@ -9,11 +9,6 @@ SRC =	./parsing.c\
 		./push_swap.c\
 		./utils.c\
 
-# 		./push_operations.c\
-# 		./rotation_operations.c\
-# 		./swap_operations.c\
-# 		./rrotate_operations.c\
-
 OBJ = $(SRC:.c=.o)
 
 all : $(NAME)

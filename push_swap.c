@@ -6,12 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 10:09:31 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 12:01:29 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h> //remove
 
 static t_node	*create_node(int number, t_stack *stackA)
 {
@@ -73,18 +72,19 @@ int	main(int argc, char **argv)
 		parsing(argv[i], stackA);
 		i++;
 	}
-
 	t_node	*current;
 
+	if (is_duplicated(stackA))
+	{
+		printf("ERROR\n");
+		return (1);
+	}
 	current = stackA->top;
 	printf("stack size: %d\n", stackA->size);
 	while (current)
 	{
-		printf("%d\n", current->num);
+		ft_printf("%d\n", current->num);
 		current = current->next;
 	}
-
-	// printf("%d", current->num);
-	// 	current = current->next;
 	return (0);
 }
