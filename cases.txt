@@ -1,0 +1,62 @@
+run_test ""               => split
+run_test " "              => split
+run_test "     "          => split
+run_test "10    20     30"=> split
+run_test "  10 20 30  "   => split
+run_test "10 20 30"       => split
+run_test "10 20 x"        => split
+
+run_test 10 "20 30" 40 => split & => atoi
+
+
+run_test 0             => atoi
+run_test +10           => atoi
+run_test -10           => atoi
+run_test 10 20 30      => atoi
+run_test -2147483648   => atoi
+run_test 2147483647    => atoi
+run_test abc           => atoi
+run_test 12abc         => atoi
+run_test abc12         => atoi
+run_test 12.5          => atoi
+run_test 1a2           => atoi
+run_test "@"           => atoi
+run_test +             => atoi
+run_test -             => atoi
+run_test ++10          => atoi
+run_test --10          => atoi
+run_test +-10          => atoi
+run_test -+10          => atoi
+
+# 5. Integer overflow
+run_test 2147483648             => atoi & check
+run_test -2147483649            => atoi & check
+run_test 999999999999999999999  => atoi & check
+run_test -999999999999999999999 => atoi & check
+
+# 6. Duplicates
+run_test 10 10          => dup check
+run_test 0 0            => dup check
+run_test "10 20 10"     => dup check
+run_test 10 "20 30" 20  => dup check
+run_test +10 10         => dup check
+run_test 0 -0           => dup check
+
+# 7. Sorted and reverse sorted
+run_test 1 2 3 4 5  => sorted check
+run_test 5 4 3 2 1  => sorted check
+
+# 8. Special cases
+run_test 42     => atoi
+run_test 2 1    => atoi
+run_test 00010  => atoi
+run_test +00010 => atoi
+run_test -00010 => atoi
+
+
+check functions
+	- atoi with long handle
+	- split for the string contain spaces
+	- duplicated check
+	- sorted numbers check
+	- overflow check

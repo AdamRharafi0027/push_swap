@@ -6,11 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:25:17 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/21 10:09:08 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 08:13:49 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "utils.h"
 
 size_t	ft_strlen(const char *s)
 {
@@ -22,9 +22,9 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-int	ft_is_space(int c)
+int	ft_isdigit(int c)
 {
-	return (c >= 9 && c <= 13);
+	return ((c >= '0' && c <= '9'));
 }
 
 long	ft_atoi(const char *str)
@@ -55,4 +55,18 @@ long	ft_atoi(const char *str)
 int	ft_isalpha(int c)
 {
 	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	size_t	i;
+
+	i = 0;
+	while (i < ft_strlen(s) + 1)
+	{
+		if ((unsigned char)s[i] == (unsigned char)c)
+			return ((char *)&s[i]);
+		i++;
+	}
+	return (NULL);
 }

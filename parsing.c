@@ -6,69 +6,82 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/21 11:58:06 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 10:33:41 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_duplicated(char *argv)
+static int is_duplicated(t_stack *stackA, int stackSize)
 {
 	int		i;
-	int		j;
-	size_t	argv_len;
+	t_node	*node;
+	t_node	*current;
 
 	i = 0;
-	argv_len = ft_strlen(argv); // size
-	while (--argv_len >= 0)
+	node = stackA->top;
+	while (stackSize)
 	{
-		j = i;
-		while (argv[j] && argv[i] != argv[j])
-			j++;
-		if (argv[i] == argv[j])
-			return (1);
+		current = node->num;
+		while ()
+		{
+
+		}
+		stackSize--;
 	}
-	return (0);
+
 }
 
-int	check_splited(argv)
-{
-	char **split_res;
-	split_res = ft_split(argv, ' ');
-	
-}
-
-static int check_num(char *argv)
+static int	ft_atoi_checker(char *to_atoi)
 {
 	long	number;
+	size_t	to_atoi_len;
 
-	number = 0;
-	if (ft_strlen(argv) > 1)
+	if (!to_atoi || !*to_atoi)
+		return 0;
+	to_atoi_len = ft_strlen(to_atoi);
+	number = ft_atoi(to_atoi);
+	if (number == 0)
 	{
-		number = ft_atoi(number);
-		if (check_splited(argv))
-		// the legnth are more than 1 so it's a string
-		if (ft_strlen(argv) > number || is_duplicated(argv)) // len > number
-			return (0);
-	}
-	else {
-		if (argv[0] == '-' || argv[0] == '+')
-			return (0);
-		if (ft_isalpha(argv[0]) || ft_is_space(argv[0])) // if it's char or withspace
-			return (0);
-		else
+		if (to_atoi_len <= (size_t)number)
 			return (1);
+		else if (to_atoi_len == 1)
+		{
+			if (ft_isdigit(to_atoi[0]))
+				return (1);
+			return (0);
+		}
+		return (0);
 	}
-	return (1);
+	if (number > INT_MAX || number < INT_MIN)
+		return	(0);
+	if (number * 1 == number)
+		return (1);
+	else return (0);
 }
 
-
-int	check_valid_nums(long number, char *argv)
+t_stack	*parsing(char *argv, t_stack *stackA)
 {
-	if (number > INT_MAX || number < INT_MIN)
-		return (0);
-	else if (!check_num(argv))
-		return (0);
-	else
-		return (1);
+	size_t	i;
+	char	**splited_args;
+
+	if (ft_strchr(argv, ' ')) // if the arg contain spaces
+	{
+		splited_args = ft_split(argv, ' ');
+		i = 0;
+		while (splited_args[i])
+		{
+			if (ft_atoi_checker(splited_args[i]))
+				create_stack(stackA, (int)ft_atoi(splited_args[i]));
+			i++;
+		}
+	}
+	else if (ft_atoi_checker(argv) == 1)
+	{
+		create_stack(stackA, (int)ft_atoi(argv));
+	}
+	// else {
+	// 	create_stack(stackA, 4);
+	// }
+	return (stackA);
 }

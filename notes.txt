@@ -1,0 +1,9 @@
+so if the length is more than one
+and he has a space
+send the arg to `split`
+
+if its not a like just a simple input like
+abc123 - 123abc - (--12) - (++12)etc...
+
+if it has only one char check if it's non integer
+

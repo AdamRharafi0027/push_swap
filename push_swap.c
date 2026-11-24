@@ -6,13 +6,14 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/21 10:15:54 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 10:09:31 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h> //remove
 
-static t_node	*create_node(int number)
+static t_node	*create_node(int number, t_stack *stackA)
 {
 	t_node	*node;
 
@@ -21,45 +22,43 @@ static t_node	*create_node(int number)
 		return (NULL);
 	node->num = number;
 	node->next = NULL;
+	stackA->size++;
+	return (node);
 }
 
-void	ft_lstadd_back(t_node **lst, t_node *new)
+void	ft_lstadd_back(t_stack *stack, t_node *new)
 {
 	t_node	*current;
 
-	if (lst == NULL || new == NULL)
+	if (!stack || !new)
 		return ;
-	if (*lst == NULL)
+	if (!stack->top)
+		stack->top = new;
+	else
 	{
-		*lst = new;
-		return ;
-	}
-	current = *lst;
-	while (current->next != NULL)
-	{
+		current = stack->top;
+		while (current->next)
+			current = current->next;
 		current->next = new;
-		return ;
 	}
-	current = current->next;
 }
 
-static t_stack	*create_stack(t_stack *stackA, int number)
+t_stack	*create_stack(t_stack *stackA, int number)
 {
 	t_node	*node;
 
 	if (!stackA)
 		return (NULL);
-	node = create_node(number);
+	node = create_node(number, stackA);
 	if (!node)
 		return (NULL);
-	ft_lstadd_back(&stackA->top, node);
+	ft_lstadd_back(stackA, node);
 	return (stackA);
 }
 
 int	main(int argc, char **argv)
 {
 	int		i;
-	long	number;
 	t_stack	*stackA;
 
 	if (argc < 2)
@@ -71,9 +70,21 @@ int	main(int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		number = ft_atoi(argv[i]);
-		if (check_valid_nums(number, argv[i]))
-			create_stack(stackA, (int)number);
+		parsing(argv[i], stackA);
 		i++;
 	}
+
+	t_node	*current;
+
+	current = stackA->top;
+	printf("stack size: %d\n", stackA->size);
+	while (current)
+	{
+		printf("%d\n", current->num);
+		current = current->next;
+	}
+
+	// printf("%d", current->num);
+	// 	current = current->next;
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/21 11:52:52 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 10:06:15 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,14 @@
 # include <stdlib.h>
 # include <limits.h>
 # include "operations.h"
+# include "utils.h"
 # include "ft_printf/ft_printf.h"
 
-// =========== Utils Functions =========== //
-long	ft_atoi(const char *str);
-size_t	ft_strlen(const char *s);
-int		ft_isalpha(int c);
-int		ft_is_space(int c);
+
 // =========== Parsing Functions =========== //
-int		check_valid_nums(long number, char *argv);
 char	**ft_split(char const *s, char c);
+t_stack	*create_stack(t_stack *stackA, int number);
+t_stack	*parsing(char *argv, t_stack *stackA);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+
 #endif
