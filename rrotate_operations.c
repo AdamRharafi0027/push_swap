@@ -6,11 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:39:00 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 06:39:32 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 15:02:04 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
+#include "push_swap.h"
 
 static t_node	*get_prev_last_node(t_stack *stackA)
 {

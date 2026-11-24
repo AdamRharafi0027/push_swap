@@ -3,7 +3,11 @@ NAME = push_swap.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SRC =	./parsing.c\
+SRC =	./swap_operations.c\
+		./push_operations.c\
+		./rotation_operations.c\
+		./rrotate_operations.c\
+		./parsing.c\
 		./ft_substr.c\
 		./ft_split.c\
 		./push_swap.c\

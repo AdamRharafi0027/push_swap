@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 12:01:29 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 15:44:08 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,6 +59,8 @@ int	main(int argc, char **argv)
 {
 	int		i;
 	t_stack	*stackA;
+	t_stack	*stackB;
+	t_node	*current;
 
 	if (argc < 2)
 		return(1);
@@ -66,21 +68,33 @@ int	main(int argc, char **argv)
 	if (!stackA)
 		return (1);
 	stackA->top = NULL;
-	i = 1;
-	while (i < argc)
-	{
-		parsing(argv[i], stackA);
-		i++;
-	}
-	t_node	*current;
 
+	stackB = malloc(sizeof(stackB));
+	if (!stackB)
+		return (1);
+	stackB->top = NULL;
+	i = 0;
+	while (++i < argc)
+		parsing(argv[i], stackA);
 	if (is_duplicated(stackA))
 	{
-		printf("ERROR\n");
+		ft_printf("ERROR\n");
 		return (1);
 	}
+	// ======== TEST ======= //
+
+	ft_printf("======== stack A after =========\n");
 	current = stackA->top;
-	printf("stack size: %d\n", stackA->size);
+	ft_printf("stack size: %d\n", stackA->size);
+	while (current)
+	{
+		ft_printf("%d\n", current->num);
+		current = current->next;
+	}
+
+	ft_printf("======== stack B after =========\n");
+	current = stackB->top;
+	ft_printf("stack size: %d\n", stackB->size);
 	while (current)
 	{
 		ft_printf("%d\n", current->num);
