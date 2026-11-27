@@ -6,13 +6,13 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 15:44:08 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/27 09:41:38 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static t_node	*create_node(int number, t_stack *stackA)
+static t_node	*create_node(int number, t_stack *stack_a)
 {
 	t_node	*node;
 
@@ -21,7 +21,7 @@ static t_node	*create_node(int number, t_stack *stackA)
 		return (NULL);
 	node->num = number;
 	node->next = NULL;
-	stackA->size++;
+	stack_a->size++;
 	return (node);
 }
 
@@ -42,41 +42,41 @@ void	ft_lstadd_back(t_stack *stack, t_node *new)
 	}
 }
 
-t_stack	*create_stack(t_stack *stackA, int number)
+t_stack	*create_stack(t_stack *stack_a, int number)
 {
 	t_node	*node;
 
-	if (!stackA)
+	if (!stack_a)
 		return (NULL);
-	node = create_node(number, stackA);
+	node = create_node(number, stack_a);
 	if (!node)
 		return (NULL);
-	ft_lstadd_back(stackA, node);
-	return (stackA);
+	ft_lstadd_back(stack_a, node);
+	return (stack_a);
 }
 
 int	main(int argc, char **argv)
 {
 	int		i;
-	t_stack	*stackA;
-	t_stack	*stackB;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 	t_node	*current;
 
 	if (argc < 2)
 		return(1);
-	stackA = malloc(sizeof(t_stack));
-	if (!stackA)
+	stack_a = malloc(sizeof(t_stack));
+	if (!stack_a)
 		return (1);
-	stackA->top = NULL;
+	stack_a->top = NULL;
 
-	stackB = malloc(sizeof(t_stack));
-	if (!stackB)
+	stack_b = malloc(sizeof(t_stack));
+	if (!stack_b)
 		return (1);
-	stackB->top = NULL;
+	stack_b->top = NULL;
 	i = 0;
 	while (++i < argc)
-		parsing(argv[i], stackA);
-	if (is_duplicated(stackA))
+		parsing(argv[i], stack_a);
+	if (is_duplicated(stack_a))
 	{
 		ft_printf(2, " ERROR\n");
 		return (1);
@@ -84,8 +84,8 @@ int	main(int argc, char **argv)
 	// ======== TEST ======= //
 
 	ft_printf(1, "======== stack A after =========\n");
-	current = stackA->top;
-	ft_printf(1, "stack size: %d\n", stackA->size);
+	current = stack_a->top;
+	ft_printf(1, "stack size: %d\n", stack_a->size);
 	while (current)
 	{
 		ft_printf(1, "%d\n", current->num);
@@ -93,8 +93,8 @@ int	main(int argc, char **argv)
 	}
 
 	ft_printf(1, "======== stack B after =========\n");
-	current = stackB->top;
-	ft_printf(1, "stack size: %d\n", stackB->size);
+	current = stack_b->top;
+	ft_printf(1, "stack size: %d\n", stack_b->size);
 	while (current)
 	{
 		ft_printf(1, "%d\n", current->num);

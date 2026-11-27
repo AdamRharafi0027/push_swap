@@ -6,29 +6,29 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:36:05 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 15:01:50 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/27 09:41:38 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pa(t_stack *stackB, t_stack *stackA)
+void	pa(t_stack *stack_b, t_stack *stack_a)
 {
 	t_node	*node1;
 
-	if (!stackB || !stackB->top)
+	if (!stack_b || !stack_b->top)
 	{
 		return ;
 	}
-	node1 = stackB->top;
-	stackB->top = node1->next;
-	node1->next = stackA->top;
-	stackA->top = node1;
-	stackA->size++;
-	stackB->size--;
+	node1 = stack_b->top;
+	stack_b->top = node1->next;
+	node1->next = stack_a->top;
+	stack_a->top = node1;
+	stack_a->size++;
+	stack_b->size--;
 }
 
-void	pb(t_stack *stackA, t_stack *stackB)
+void	pb(t_stack *stack_a, t_stack *stack_b)
 {
-	pa(stackA, stackB);
+	pa(stack_a, stack_b);
 }

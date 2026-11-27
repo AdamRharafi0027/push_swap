@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:28:14 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 09:40:28 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/27 09:41:38 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,18 +28,18 @@ typedef struct s_stack
 }					t_stack;
 
 // =========== SWAP OPERATORS =========== //
-void	sa(t_stack *stackA);
-void	sb(t_stack *stackB);
-void	ss(t_stack *stackA, t_stack *stackB);
+void	sa(t_stack *stack_a);
+void	sb(t_stack *stack_b);
+void	ss(t_stack *stack_a, t_stack *stack_b);
 // =========== PUSH OPERATORS =========== //
-void	pa(t_stack *stackB, t_stack *stackA);
-void	pb(t_stack *stackA, t_stack *stackB);
+void	pa(t_stack *stack_b, t_stack *stack_a);
+void	pb(t_stack *stack_a, t_stack *stack_b);
 // =========== ROTATION OPERATORS =========== //
-void	ra(t_stack	*stackA);
-void	rb(t_stack	*stackB);
-void	rr(t_stack *stackA, t_stack *stackB);
+void	ra(t_stack	*stack_a);
+void	rb(t_stack	*stack_b);
+void	rr(t_stack *stack_a, t_stack *stack_b);
 // =========== REVERSE ROTATION OPERATORS =========== //
-void	rra(t_stack	*stackA);
-void	rrb(t_stack	*stackA);
-void	rrr(t_stack *stackA, t_stack *stackB);
+void	rra(t_stack	*stack_a);
+void	rrb(t_stack	*stack_a);
+void	rrr(t_stack *stack_a, t_stack *stack_b);
 #endif
