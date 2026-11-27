@@ -64,12 +64,12 @@ int	main(int argc, char **argv)
 
 	if (argc < 2)
 		return(1);
-	stackA = malloc(sizeof(stackA));
+	stackA = malloc(sizeof(t_stack));
 	if (!stackA)
 		return (1);
 	stackA->top = NULL;
 
-	stackB = malloc(sizeof(stackB));
+	stackB = malloc(sizeof(t_stack));
 	if (!stackB)
 		return (1);
 	stackB->top = NULL;
@@ -78,26 +78,26 @@ int	main(int argc, char **argv)
 		parsing(argv[i], stackA);
 	if (is_duplicated(stackA))
 	{
-		ft_printf("ERROR\n");
+		ft_printf(2, " ERROR\n");
 		return (1);
 	}
 	// ======== TEST ======= //
 
-	ft_printf("======== stack A after =========\n");
+	ft_printf(1, "======== stack A after =========\n");
 	current = stackA->top;
-	ft_printf("stack size: %d\n", stackA->size);
+	ft_printf(1, "stack size: %d\n", stackA->size);
 	while (current)
 	{
-		ft_printf("%d\n", current->num);
+		ft_printf(1, "%d\n", current->num);
 		current = current->next;
 	}
 
-	ft_printf("======== stack B after =========\n");
+	ft_printf(1, "======== stack B after =========\n");
 	current = stackB->top;
-	ft_printf("stack size: %d\n", stackB->size);
+	ft_printf(1, "stack size: %d\n", stackB->size);
 	while (current)
 	{
-		ft_printf("%d\n", current->num);
+		ft_printf(1, "%d\n", current->num);
 		current = current->next;
 	}
 	return (0);

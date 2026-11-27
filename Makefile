@@ -20,7 +20,7 @@ all : $(NAME)
 $(NAME) : $(OBJ)
 	ar rcs $(NAME) $(OBJ)
 
-%.o : %.c push_swa.c
+%.o : %.c push_swap.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
