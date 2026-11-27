@@ -6,20 +6,20 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 11:58:32 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/27 09:41:47 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int is_duplicated(t_stack *stackA)
+int is_duplicated(t_stack *stack_a)
 {
 	t_node	*node;
 	t_node	*current;
 
-	if (!stackA)
+	if (!stack_a)
 		return (0);
-	node = stackA->top;
+	node = stack_a->top;
 	while (node)
 	{
 		current = node->next;
@@ -33,28 +33,6 @@ int is_duplicated(t_stack *stackA)
 	}
 	return (0);
 }
-// static int is_duplicated(t_stack *stackA)
-// {
-//     t_node  *node;
-//     t_node  *current;
-
-//     if (!stackA)
-//         return (0);
-
-//     node = stackA->top;
-//     while (node)
-//     {
-//         current = node->next;
-//         while (current)
-//         {
-//             if (node->num == current->num)
-//                 return (1);
-//             current = current->next;
-//         }
-//         node = node->next;
-//     }
-//     return (0);
-// }
 
 static int	ft_atoi_checker(char *to_atoi)
 {
@@ -84,7 +62,7 @@ static int	ft_atoi_checker(char *to_atoi)
 	else return (0);
 }
 
-t_stack	*parsing(char *argv, t_stack *stackA)
+t_stack	*parsing(char *argv, t_stack *stack_a)
 {
 	size_t	i;
 	char	**splited_args;
@@ -96,13 +74,13 @@ t_stack	*parsing(char *argv, t_stack *stackA)
 		while (splited_args[i])
 		{
 			if (ft_atoi_checker(splited_args[i]))
-				create_stack(stackA, (int)ft_atoi(splited_args[i]));
+				create_stack(stack_a, (int)ft_atoi(splited_args[i]));
 			i++;
 		}
 	}
 	else if (ft_atoi_checker(argv) == 1)
 	{
-		create_stack(stackA, (int)ft_atoi(argv));
+		create_stack(stack_a, (int)ft_atoi(argv));
 	}
-	return (stackA);
+	return (stack_a);
 }

@@ -6,43 +6,43 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:37:32 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 15:02:00 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/27 09:41:38 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static t_node	*get_last_node(t_stack *stackA)
+static t_node	*get_last_node(t_stack *stack_a)
 {
 	t_node	*node;
 
-	node = stackA->top;
+	node = stack_a->top;
 	while (node->next != NULL)
 		node = node->next;
 	return (node);
 }
 
-void	ra(t_stack	*stackA)
+void	ra(t_stack	*stack_a)
 {
 	t_node	*current;
 	t_node	*last;
 
-	if (!stackA || !stackA->top || !stackA->top->next)
+	if (!stack_a || !stack_a->top || !stack_a->top->next)
 		return ;
-	current = stackA->top;
-	last = get_last_node(stackA);
-	stackA->top = current->next;
+	current = stack_a->top;
+	last = get_last_node(stack_a);
+	stack_a->top = current->next;
 	last->next = current;
 	current->next = NULL;
 }
 
-void	rb(t_stack	*stackB)
+void	rb(t_stack	*stack_b)
 {
-	ra(stackB);
+	ra(stack_b);
 }
 
-void	rr(t_stack *stackA, t_stack *stackB)
+void	rr(t_stack *stack_a, t_stack *stack_b)
 {
-	ra(stackA);
-	rb(stackB);
+	ra(stack_a);
+	rb(stack_b);
 }
