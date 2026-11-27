@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/27 09:41:38 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/27 11:12:44 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,18 +18,7 @@
 # include <limits.h>
 # include "utils.h"
 # include "ft_printf/ft_printf.h"
-
-typedef struct s_node
-{
-	int				num;
-	struct s_node	*next;
-}					t_node;
-
-typedef struct s_stack
-{
-	t_node			*top;
-	int				size;
-}					t_stack;
+#include "operations.h"
 
 
 // =========== SWAP OPERATORS =========== //

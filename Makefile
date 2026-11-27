@@ -15,19 +15,27 @@ SRC =	./swap_operations.c\
 
 OBJ = $(SRC:.c=.o)
 
+PRINTF_DIR = ./ft_printf
+PRINTF = $(PRINTF_DIR)/libftprintf.a
+
 all : $(NAME)
 
-$(NAME) : $(OBJ)
-	ar rcs $(NAME) $(OBJ)
+$(PRINTF):
+	$(MAKE) -C $(PRINTF_DIR)
+
+$(NAME): $(OBJS) $(PRINTF)
+	$(CC) $(CFLAGS) $(OBJS) $(PRINTF) -o $(NAME)
 
 %.o : %.c push_swap.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJS)
+	$(MAKE) -C $(PRINTF_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
+	$(MAKE) -C $(PRINTF_DIR) fclean
 
 re: fclean all
 
