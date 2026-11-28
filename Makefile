@@ -12,7 +12,8 @@ SRC =	./swap_operations.c \
 		./ft_substr.c \
 		./ft_split.c \
 		./push_swap.c \
-		./utils.c
+		./utils.c\
+		./free_stack.c\
 
 OBJ = $(SRC:.c=.o)
 

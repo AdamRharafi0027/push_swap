@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/27 11:12:44 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/28 07:44:09 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,13 @@ void	rra(t_stack	*stack_a);
 void	rrb(t_stack	*stack_a);
 void	rrr(t_stack *stack_a, t_stack *stack_b);
 
+
+// =========== Free Stack Functions =========== //
+void	free_stack(t_stack **stack);
 // =========== Parsing Functions =========== //
 char	**ft_split(char const *s, char c);
 t_stack	*create_stack(t_stack *stack_a, int number);
-t_stack	*parsing(char *argv, t_stack *stack_a);
+int		parsing(char *argv, t_stack *stack_a, int *fail_flag);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		is_duplicated(t_stack *stack_a);
 int		is_sorted(t_stack *stack);
