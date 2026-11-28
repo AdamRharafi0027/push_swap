@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 16:48:11 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:51:39 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,9 @@ int	main(int argc, char **argv)
 	}
 	if (disorder_check(stack_a) == 0)
 	{
+		free(splited_args);
+		free_stack(&stack_a);
+		free_stack(&stack_b);
 		ft_printf(1, "already sorted");
 		return (0);
 	}
