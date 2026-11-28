@@ -118,9 +118,14 @@ ft_printf(1, "======== stack A befor =========\n");
 	ft_printf(1, "stack size: %d\n", stack_a->size);
 	while (current)
 	{
-		ft_printf(1, "%d\n", current->num);
-		current = current->next;
+		free_stack(&stack_a);
+		free_stack(&stack_b);
+		ft_printf(2, " ERROR\n");
+		exit(1);
 	}
+	free_stack(&stack_a);
+	free_stack(&stack_b);
+	// =============== =======  TEST ======= ============== //
 
 
 	ft_printf(1, "======== stack B after =========\n");
