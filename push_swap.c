@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 15:58:18 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:48:11 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,8 @@ int	main(int argc, char **argv)
 			free(splited_args);
 			free_stack(&stack_a);
 			free_stack(&stack_b);
-			ft_printf(2, "push_swap.c ERROR line 90\n");
+			ft_printf(2, "ERROR\n");
+			return (1);
 		}
 	}
 	if (is_duplicated(stack_a))
@@ -96,11 +97,16 @@ int	main(int argc, char **argv)
 		free(splited_args);
 		free_stack(&stack_a);
 		free_stack(&stack_b);
-		ft_printf(2, "push_swap.c ERROR line 97\n");
+		ft_printf(2, "ERROR\n");
 		return (1);
 	}
+	if (disorder_check(stack_a) == 0)
+	{
+		ft_printf(1, "already sorted");
+		return (0);
+	}
+
 	free(splited_args);
-	ft_printf(2, "last free\n");
 	free_stack(&stack_a);
 	free_stack(&stack_b);
 	return (0);
