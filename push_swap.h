@@ -37,7 +37,7 @@ void	rra(t_stack	*stack_a);
 void	rrb(t_stack	*stack_a);
 void	rrr(t_stack *stack_a, t_stack *stack_b);
 
-
+void	buble_sort(t_stack *stack_a, t_stack *stack_b);
 // =========== Free Stack Functions =========== //
 void	free_stack(t_stack **stack);
 // =========== Parsing Functions =========== //

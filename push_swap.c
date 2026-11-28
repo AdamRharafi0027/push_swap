@@ -61,7 +61,7 @@ int	main(int argc, char **argv)
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 	int 	fail_flag;
-	// t_node	*current;
+	t_node	*current;
 
 	if (argc < 2)
 		return(1);
@@ -96,6 +96,48 @@ int	main(int argc, char **argv)
 		ft_printf(2, " ERROR\n");
 		exit(1);
 	}
+ft_printf(1, "======== stack A after =========\n");
+	current = stack_a->top;
+	ft_printf(1, "stack size: %d\n", stack_a->size);
+	while (current)
+	{
+		ft_printf(1, "%d\n", current->num);
+		current = current->next;
+	}
+	ft_printf(1, "======== stack B after =========\n");
+	current = stack_b->top;
+	ft_printf(1, "stack size: %d\n", stack_b->size);
+	while (current)
+	{
+		ft_printf(1, "%d\n", current->num);
+		current = current->next;
+	}
+	buble_sort(stack_a, stack_b);
+ft_printf(1, "======== stack A befor =========\n");
+	current = stack_a->top;
+	ft_printf(1, "stack size: %d\n", stack_a->size);
+	while (current)
+	{
+		free_stack(&stack_a);
+		free_stack(&stack_b);
+		ft_printf(2, " ERROR\n");
+		exit(1);
+	}
+	free_stack(&stack_a);
+	free_stack(&stack_b);
+	// =============== =======  TEST ======= ============== //
+
+
+	ft_printf(1, "======== stack B after =========\n");
+	current = stack_b->top;
+	ft_printf(1, "stack size: %d\n", stack_b->size);
+	while (current)
+	{
+		ft_printf(1, "%d\n", current->num);
+		current = current->next;
+	}
+
+	
 	free_stack(&stack_a);
 	free_stack(&stack_b);
 	// =============== =======  TEST ======= ============== //
