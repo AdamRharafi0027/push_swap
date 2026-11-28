@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 14:38:12 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/28 15:14:28 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,9 @@ int	main(int argc, char **argv)
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 	int 	fail_flag;
-	t_node	*current;
+	char **splited_args;
 
+	splited_args = NULL;
 	if (argc < 2)
 		return(1);
 	stack_a = malloc(sizeof(t_stack));
@@ -81,61 +82,24 @@ int	main(int argc, char **argv)
 	fail_flag = 0;
 	while (++i < argc)
 	{
-		parsing(argv[i], stack_a, &fail_flag);
+		parsing(argv[i], stack_a, &fail_flag, splited_args);
 		if (fail_flag == 1)
 		{
+			free(splited_args);
 			free_stack(&stack_a);
 			free_stack(&stack_b);
-			ft_printf(2, " ERROR\n");
+			ft_printf(2, "push_swap.c ERROR line 90\n");
 		}
 	}
 	if (is_duplicated(stack_a))
 	{
+		free(splited_args);
 		free_stack(&stack_a);
 		free_stack(&stack_b);
-		ft_printf(2, " ERROR\n");
-		exit(1);
+		ft_printf(2, "push_swap.c ERROR line 97\n");
+		return (1);
 	}
-
-	ft_printf(1, "======== stack A after =========\n");
-	current = stack_a->top;
-	ft_printf(1, "stack size: %d\n", stack_a->size);
-	while (current)
-	{
-		ft_printf(1, "%d\n", current->num);
-		current = current->next;
-	}
-	ft_printf(1, "======== stack B after =========\n");
-	current = stack_b->top;
-	ft_printf(1, "stack size: %d\n", stack_b->size);
-	while (current)
-	{
-		ft_printf(1, "%d\n", current->num);
-		current = current->next;
-	}
-
-	buble_sort(stack_a, stack_b);
-
-	ft_printf(1, "======== stack A befor =========\n");
-	current = stack_a->top;
-	ft_printf(1, "stack size: %d\n", stack_a->size);
-	while (current)
-	{
-		ft_printf(1, "%d\n", current->num);
-		current = current->next;
-	}
-	// =============== =======  TEST ======= ============== //
-
-
-	ft_printf(1, "======== stack B after =========\n");
-	current = stack_b->top;
-	ft_printf(1, "stack size: %d\n", stack_b->size);
-	while (current)
-	{
-		ft_printf(1, "%d\n", current->num);
-		current = current->next;
-	}
-
+	free(splited_args);
 	free_stack(&stack_a);
 	free_stack(&stack_b);
 	return (0);
