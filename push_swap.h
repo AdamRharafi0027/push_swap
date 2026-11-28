@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 15:58:26 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:47:46 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,18 @@
 # include <limits.h>
 # include "utils.h"
 # include "ft_printf/ft_printf.h"
-#include "operations.h"
+
+typedef struct s_node
+{
+	int				num;
+	struct s_node	*next;
+}					t_node;
+
+typedef struct s_stack
+{
+	t_node			*top;
+	int				size;
+}					t_stack;
 
 
 // =========== SWAP OPERATORS =========== //
@@ -44,9 +55,11 @@ void	free_stack(t_stack **stack);
 // =========== Parsing Functions =========== //
 char	**ft_split(char const *s, char c);
 t_stack	*create_stack(t_stack *stack_a, int number);
-int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args);
+int		parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		is_duplicated(t_stack *stack_a);
-int		is_sorted(t_stack *stack);
+int		is_sorted(t_stack *stack_a);
+// =========== Disorder Functions =========== //
+int		disorder_check(t_stack *stack_a);
 
 #endif

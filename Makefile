@@ -15,6 +15,7 @@ SRC =	./swap_operations.c \
 		./utils.c\
 		./free_stack.c\
 		./buble_sort.c\
+		./disorder.c\
 
 OBJ = $(SRC:.c=.o)
 
