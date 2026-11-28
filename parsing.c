@@ -6,19 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 07:45:20 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:04:11 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static void free_splited(char **splited_text, int i)
-{
-
-	while (--i >= 0)
-		free(splited_text[i]);
-	free(*splited_text);
-}
 
 int is_duplicated(t_stack *stack_a)
 {
@@ -82,10 +74,9 @@ static int	ft_atoi_checker(char *to_atoi, int *fail_flag)
 	};
 }
 
-int	parsing(char *argv, t_stack *stack_a, int *fail_flag)
+int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
 {
 	size_t	i;
-	char	**splited_args;
 
 	if (ft_strchr(argv, ' '))
 	{
@@ -94,14 +85,21 @@ int	parsing(char *argv, t_stack *stack_a, int *fail_flag)
 		while (splited_args[i])
 		{
 			if (ft_atoi_checker(splited_args[i], fail_flag))
-				create_stack(stack_a, (int)ft_atoi(splited_args[i]));
-			else
 			{
-				free_splited(splited_args, i);
+				create_stack(stack_a, (int)ft_atoi(splited_args[i]));
+				free(splited_args[i]);
+				ft_printf(2, "freeing the args\n");
+			}
+			if (*fail_flag == 1)
+			{
+				free(splited_args[i]);
+				free(splited_args);
+				ft_printf(2, "parsing.c ERROR line 100\n");
 				return (1);
 			}
 			i++;
 		}
+		free(splited_args);
 	}
 	else if (ft_atoi_checker(argv, fail_flag) == 1)
 		create_stack(stack_a, (int)ft_atoi(argv));
