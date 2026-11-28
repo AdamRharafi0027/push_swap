@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/27 09:41:38 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/27 10:03:49 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ int	main(int argc, char **argv)
 
 	ft_printf(1, "======== stack B after =========\n");
 	current = stack_b->top;
+	pb(stack_a, stack_b);
 	ft_printf(1, "stack size: %d\n", stack_b->size);
 	while (current)
 	{
