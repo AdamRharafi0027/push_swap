@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 16:51:39 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/29 07:16:36 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,11 @@ int	main(int argc, char **argv)
 	fail_flag = 0;
 	while (++i < argc)
 	{
+		if ((i == 1 || i == argc -1) && ft_strcmp("--simple", argv[i]))
+		{
+			algo_router(argv[i], stack_a, stack_b);
+			i++;
+		}
 		parsing(argv[i], stack_a, &fail_flag, splited_args);
 		if (fail_flag == 1)
 		{
@@ -92,22 +97,7 @@ int	main(int argc, char **argv)
 			return (1);
 		}
 	}
-	if (is_duplicated(stack_a))
-	{
-		free(splited_args);
-		free_stack(&stack_a);
-		free_stack(&stack_b);
-		ft_printf(2, "ERROR\n");
-		return (1);
-	}
-	if (disorder_check(stack_a) == 0)
-	{
-		free(splited_args);
-		free_stack(&stack_a);
-		free_stack(&stack_b);
-		ft_printf(1, "already sorted");
-		return (0);
-	}
+	args_checker(stack_a, stack_b, splited_args);
 
 	free(splited_args);
 	free_stack(&stack_a);
