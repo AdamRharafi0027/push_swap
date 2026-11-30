@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 10:47:50 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:07:06 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,6 +118,7 @@ int	main(int argc, char **argv)
 			return (1);
 		}
 	}
+	set_index(stack_a);
 	args_checker(stack_a, stack_b, splited_args);
 	if (!ft_strcmp(argv[1], "--simple")|| !ft_strcmp(argv[size - 1], "--simple"))
 		algo_router("--simple", stack_a, stack_b);

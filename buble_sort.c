@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:32:55 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 10:56:02 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:06:02 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,11 @@ void	buble_sort(t_stack *stack_a, t_stack *stack_b)
 			if (first->num > second->num)
 			{
 				sa(stack_a);
-				// ft_printf(1, "sa\n");
+				ft_printf(1, "sa\n");
 				counter++;
 			}
 			pb(stack_a, stack_b);
-			// ft_printf(1, "pb\n");
+			ft_printf(1, "pb\n");
 			counter++;
 			first = stack_a->top;
 		}
@@ -46,10 +46,10 @@ void	buble_sort(t_stack *stack_a, t_stack *stack_b)
 		{
 			next = current_b->next;
 			pa(stack_b, stack_a);
-			// ft_printf(1, "pa\n");
+			ft_printf(1, "pa\n");
 			counter++;
 			current_b = next;
 		}
 	}
-	ft_printf(1, "bubble sort operations : %d\n", counter);
+	// ft_printf(1, "bubble sort operations : %d\n", counter);
 }
