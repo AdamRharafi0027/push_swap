@@ -16,6 +16,10 @@ SRC =	./swap_operations.c \
 		./free_stack.c\
 		./buble_sort.c\
 		./disorder.c\
+		./algo_router.c\
+		./args_checker.c\
+		./ft_strcmp.c\
+		./radix_sort.c\
 
 OBJ = $(SRC:.c=.o)
 

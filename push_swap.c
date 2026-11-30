@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 16:51:39 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:47:50 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,13 @@ static t_node	*create_node(int number, t_stack *stack_a)
 	node->next = NULL;
 	stack_a->size++;
 	return (node);
+}
+
+static void free_all(t_stack *stack_a, t_stack *stack_b, char **splited_args)
+{
+	free(splited_args);
+	free_stack(&stack_a);
+	free_stack(&stack_b);
 }
 
 void	ft_lstadd_back(t_stack *stack, t_node *new)
@@ -55,6 +62,31 @@ t_stack	*create_stack(t_stack *stack_a, int number)
 	return (stack_a);
 }
 
+static t_stack *initilize_a(void)
+{
+	t_stack	*stack_a;
+
+	stack_a = malloc(sizeof(t_stack));
+	if (!stack_a)
+		exit (1);
+	stack_a->top = NULL;
+	return (stack_a);
+}
+static t_stack *initilize_b(t_stack *stack_a)
+{
+	t_stack	*stack_b;
+
+	stack_b = malloc(sizeof(t_stack));
+	if (!stack_b)
+	{
+		free_stack(&stack_a);
+		exit (1);
+	}
+	stack_b->top = NULL;
+	return (stack_b);
+}
+
+
 int	main(int argc, char **argv)
 {
 	int		i;
@@ -62,55 +94,36 @@ int	main(int argc, char **argv)
 	t_stack	*stack_b;
 	int 	fail_flag;
 	char **splited_args;
+	int		size;
 
 	splited_args = NULL;
 	if (argc < 2)
 		return(1);
-	stack_a = malloc(sizeof(t_stack));
-	if (!stack_a)
-		return (1);
-	stack_a->top = NULL;
-
-	stack_b = malloc(sizeof(t_stack));
-	if (!stack_b)
-	{
-		free_stack(&stack_a);
-		return (1);
-	}
-	stack_b->top = NULL;
+	stack_a = initilize_a();
+	stack_b = initilize_b(stack_a);
 	i = 0;
+	size = argc;
 	fail_flag = 0;
+	if (!ft_strcmp("--simple", argv[1]) || !ft_strcmp("--complex", argv[1]))
+		i++;
+	if (!ft_strcmp("--simple", argv[size - 1]) || !ft_strcmp("--complex", argv[size - 1]))
+		argc--;
 	while (++i < argc)
 	{
 		parsing(argv[i], stack_a, &fail_flag, splited_args);
 		if (fail_flag == 1)
 		{
-			free(splited_args);
-			free_stack(&stack_a);
-			free_stack(&stack_b);
 			ft_printf(2, "ERROR\n");
+			free_all(stack_a, stack_b, splited_args);
 			return (1);
 		}
 	}
-	if (is_duplicated(stack_a))
-	{
-		free(splited_args);
-		free_stack(&stack_a);
-		free_stack(&stack_b);
-		ft_printf(2, "ERROR\n");
-		return (1);
-	}
-	if (disorder_check(stack_a) == 0)
-	{
-		free(splited_args);
-		free_stack(&stack_a);
-		free_stack(&stack_b);
-		ft_printf(1, "already sorted");
-		return (0);
-	}
-
-	free(splited_args);
-	free_stack(&stack_a);
-	free_stack(&stack_b);
+	args_checker(stack_a, stack_b, splited_args);
+	if (!ft_strcmp(argv[1], "--simple")|| !ft_strcmp(argv[size - 1], "--simple"))
+		algo_router("--simple", stack_a, stack_b);
+	if (!ft_strcmp(argv[1], "--complex")|| !ft_strcmp(argv[size - 1], "--complex"))
+		algo_router("--complex", stack_a, stack_b);
+	free_all(stack_a, stack_b, splited_args);
 	return (0);
 }
+

@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 16:04:11 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/30 06:58:58 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,13 +88,12 @@ int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
 			{
 				create_stack(stack_a, (int)ft_atoi(splited_args[i]));
 				free(splited_args[i]);
-				ft_printf(2, "freeing the args\n");
 			}
 			if (*fail_flag == 1)
 			{
 				free(splited_args[i]);
 				free(splited_args);
-				ft_printf(2, "parsing.c ERROR line 100\n");
+				ft_printf(2, "ERROR\n");
 				return (1);
 			}
 			i++;
