@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:58:18 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 07:04:27 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:48:27 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,13 @@ void algo_router(char *flag, t_stack *stack_a, t_stack *stack_b)
 			buble_sort(stack_a, stack_b);
 			ft_printf(1, "--simple \n");
 			return ;
-			// exit (1);
+		}
+		if (ft_strcmp("--complex", flag) == 0)
+		{
+			set_index(stack_a);
+			radix_algorithm(stack_a, stack_b);
+			ft_printf(1, "--complex \n");
+			return ;
 		}
 	ft_printf(1, "no flags found\n");
 }
