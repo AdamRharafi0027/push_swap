@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:56:15 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 11:09:48 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:29:57 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,13 +73,13 @@ void	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
 			if (((stack_a->top->index) & (1 << bits)))
 			{
 				ra(stack_a);
-				ft_printf(1, "ra\n");
+				// ft_printf(1, "ra\n");
 				counter++;
 			}
 			else
 			{
 				pb(stack_a, stack_b);
-				ft_printf(1, "pb\n");
+				// ft_printf(1, "pb\n");
 				counter++;
 			}
 			size--;
@@ -87,10 +87,10 @@ void	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
 		while(stack_b->size > 0)
 		{
 			pa(stack_b, stack_a);
-			ft_printf(1, "pa\n");
+			// ft_printf(1, "pa\n");
 			counter++;
 		}
 		bits++;
 	}
-	// ft_printf(1, "bubble sort operations : %d\n", counter);
+	ft_printf(1, "radix sort operations : %d\n", counter);
 }

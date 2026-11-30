@@ -20,6 +20,8 @@ SRC =	./swap_operations.c \
 		./args_checker.c\
 		./ft_strcmp.c\
 		./radix_sort.c\
+		./chunk_base_sort.c\
+		./ft_sqrt.c\
 
 OBJ = $(SRC:.c=.o)
 

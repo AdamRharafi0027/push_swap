@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 11:07:06 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:06:20 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,11 +102,11 @@ int	main(int argc, char **argv)
 	stack_a = initilize_a();
 	stack_b = initilize_b(stack_a);
 	i = 0;
-	size = argc;
+	size = argc; // 5
 	fail_flag = 0;
-	if (!ft_strcmp("--simple", argv[1]) || !ft_strcmp("--complex", argv[1]))
+	if (!ft_strcmp("--simple", argv[1]) || !ft_strcmp("--complex", argv[1]) || !ft_strcmp("--medium", argv[1]))
 		i++;
-	if (!ft_strcmp("--simple", argv[size - 1]) || !ft_strcmp("--complex", argv[size - 1]))
+	if (!ft_strcmp("--simple", argv[size - 1]) || !ft_strcmp("--complex", argv[size - 1]) || !ft_strcmp("--medium", argv[size - 1]))
 		argc--;
 	while (++i < argc)
 	{
@@ -118,12 +118,13 @@ int	main(int argc, char **argv)
 			return (1);
 		}
 	}
-	set_index(stack_a);
 	args_checker(stack_a, stack_b, splited_args);
 	if (!ft_strcmp(argv[1], "--simple")|| !ft_strcmp(argv[size - 1], "--simple"))
 		algo_router("--simple", stack_a, stack_b);
 	if (!ft_strcmp(argv[1], "--complex")|| !ft_strcmp(argv[size - 1], "--complex"))
 		algo_router("--complex", stack_a, stack_b);
+	if (!ft_strcmp(argv[1], "--medium")|| !ft_strcmp(argv[size - 1], "--medium"))
+		algo_router("--medium", stack_a, stack_b);
 	free_all(stack_a, stack_b, splited_args);
 	return (0);
 }
