@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:58:18 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/01 08:58:05 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 08:35:07 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void algo_router(char *flag, t_stack *stack_a, t_stack *stack_b)
 		if (ft_strcmp("--medium", flag) == 0)
 		{
 			set_index(stack_a);
-			chunk_base_sort(stack_a, stack_b);
+			chunk_based(stack_a, stack_b);
 			return ;
 		}
 }
