@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:56:15 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 10:41:37 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:37:28 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	calculate_bits(int size)
 	return (index);
 }
 
-int	radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench)
+int	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
 {
 	int bits;
 	int n_of_bits;
@@ -70,19 +70,19 @@ int	radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 		{
 			if (((stack_a->top->index) & (1 << bits)))
 			{
-				ra(stack_a, is_bench);
+				ra(stack_a);
 				counter++;
 			}
 			else
 			{
-				pb(stack_a, stack_b, is_bench);
+				pb(stack_a, stack_b);
 				counter++;
 			}
 			size--;
 		}
 		while(stack_b->size > 0)
 		{
-			pa(stack_b, stack_a, is_bench);
+			pa(stack_b, stack_a);
 			counter++;
 		}
 		bits++;

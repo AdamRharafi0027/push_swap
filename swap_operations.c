@@ -6,13 +6,13 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:34:09 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 12:00:08 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:36:41 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sa(t_stack *stack_a, int *is_bench)
+void	sa(t_stack *stack_a)
 {
 	t_node	*node2;
 	t_node	*node1;
@@ -26,12 +26,11 @@ void	sa(t_stack *stack_a, int *is_bench)
 	node1->next = node2->next;
 	node2->next = node1;
 	stack_a->top = node2;
-	if (!*is_bench)
-		ft_printf(1, "sa\n");
+	ft_printf(1, "sa\n");
 	stack_a->op_count.sa++;
 }
 
-void	sb(t_stack *stack_b, int *is_bench)
+void	sb(t_stack *stack_b)
 {
 	t_node	*node2;
 	t_node	*node1;
@@ -45,13 +44,12 @@ void	sb(t_stack *stack_b, int *is_bench)
 	node1->next = node2->next;
 	node2->next = node1;
 	stack_b->top = node2;
-	if (!*is_bench)
-		ft_printf(1, "sb\n");
+	ft_printf(1, "sb\n");
 	stack_b->op_count.sb++;
 }
 
-void	ss(t_stack *stack_a, t_stack *stack_b, int *is_bench)
+void	ss(t_stack *stack_a, t_stack *stack_b)
 {
-	sa(stack_a, is_bench);
-	sb(stack_b, is_bench);
+	sa(stack_a);
+	sb(stack_b);
 }
