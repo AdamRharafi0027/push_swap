@@ -6,25 +6,25 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 07:09:40 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 13:37:53 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:56:01 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int return_small_position(t_stack *stack_a)
+static int	return_small_position(t_stack *stack_a)
 {
-	int position_of_small_num;
-	int small_num;
-	int size;
-	int i;
-	t_node *node;
+	int		position_of_small_num;
+	int		small_num;
+	int		size;
+	int		i;
+	t_node	*node;
 
 	i = 0;
 	position_of_small_num = 0;
-	node = stack_a->top; // the first node of the stack
-	small_num = node->num; // the first number of the first node
-	size = stack_a->size; // size of the stack
+	node = stack_a->top;
+	small_num = node->num;
+	size = stack_a->size;
 	while (size)
 	{
 		if (node->num > small_num)
@@ -39,11 +39,19 @@ static int return_small_position(t_stack *stack_a)
 	return (position_of_small_num);
 }
 
-int	selection_sort(t_stack *stack_a, t_stack *stack_b)
+static void	repush_stack_a(t_stack *stack_a, t_stack *stack_b)
 {
-	int small_position;
+	while (stack_b->top)
+	{
+		rrb(stack_b);
+		pa(stack_b, stack_a);
+	}
+}
 
-	int counter = 0;
+void	selection_sort(t_stack *stack_a, t_stack *stack_b)
+{
+	int	small_position;
+
 	while (stack_a->top)
 	{
 		small_position = return_small_position(stack_a);
@@ -52,30 +60,19 @@ int	selection_sort(t_stack *stack_a, t_stack *stack_b)
 			while (small_position > 0)
 			{
 				ra(stack_a);
-				counter++;
 				small_position--;
 			}
 		}
-		else {
+		else
+		{
 			small_position = stack_a->size - small_position;
 			while (small_position > 0)
 			{
 				rra(stack_a);
-				counter++;
 				small_position--;
 			}
 		}
 		pb(stack_a, stack_b);
-		counter++;
-
 	}
-	while (stack_b->top)
-	{
-		rrb(stack_b);
-		counter++;
-		pa(stack_b, stack_a);
-		counter++;
-	}
-	return (counter);
-// ft_printf(1, "selection sort operations : %d\n", counter);
+	repush_stack_a(stack_a, stack_b);
 }

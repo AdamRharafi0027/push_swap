@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 07:05:01 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 15:10:34 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:01:00 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ void	free_stack(t_stack **stack)
 
 	if (!stack || !*stack)
 		return ;
-
 	stk = *stack;
 	while (stk->top)
 	{

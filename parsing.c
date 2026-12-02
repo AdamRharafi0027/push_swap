@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 06:58:58 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:29:17 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,11 @@ int is_duplicated(t_stack *stack_a)
 		node = node->next;
 	}
 	return (0);
+}
+
+static void	helper_atoi_checker()
+{
+	
 }
 
 static int	ft_atoi_checker(char *to_atoi, int *fail_flag)
@@ -74,12 +79,10 @@ static int	ft_atoi_checker(char *to_atoi, int *fail_flag)
 	};
 }
 
-int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
+static void	is_contain_space(char *argv, char **splited_args, int *fail_flag, t_stack *stack_a)
 {
 	size_t	i;
 
-	if (ft_strchr(argv, ' '))
-	{
 		splited_args = ft_split(argv, ' ');
 		i = 0;
 		while (splited_args[i])
@@ -93,14 +96,22 @@ int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
 			{
 				free(splited_args[i]);
 				free(splited_args);
-				ft_printf(2, "ERROR\n");
-				return (1);
+				return ;
 			}
 			i++;
 		}
 		free(splited_args);
+}
+
+int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
+{
+	if (ft_strchr(argv, ' '))
+	{
+		is_contain_space(argv, splited_args, fail_flag, stack_a);
+		if (*fail_flag == 1)
+			return (1);
 	}
 	else if (ft_atoi_checker(argv, fail_flag) == 1)
 		create_stack(stack_a, (int)ft_atoi(argv));
-	return (1);
+	return (0);
 }

@@ -6,12 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 11:52:28 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/21 11:52:37 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:01:23 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 static unsigned int	ft_is_sep(char c, char sep)
 {

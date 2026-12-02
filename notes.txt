@@ -7,3 +7,7 @@ abc123 - 123abc - (--12) - (++12)etc...
 
 if it has only one char check if it's non integer
 
+
+benchmark :
+	create a benchmark checker like if there i a benchmark or no
+	then start diplsay the benchmark
