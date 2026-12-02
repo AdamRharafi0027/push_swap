@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:56:15 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 10:11:22 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:41:37 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	calculate_bits(int size)
 	return (index);
 }
 
-void	radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench)
+int	radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 	int bits;
 	int n_of_bits;
@@ -87,5 +87,6 @@ void	radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 		}
 		bits++;
 	}
+	return (counter);
 	// ft_printf(1, "radix sort operations : %d\n", counter);
 }

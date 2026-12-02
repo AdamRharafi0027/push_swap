@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:39:00 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 10:08:41 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:32:59 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ void	rra(t_stack	*stack_a, int *is_bench)
 {
 	t_node	*current;
 	t_node	*prev_last;
+	t_operations_count *rra_op;
 
 	if (!stack_a || !stack_a->top || !stack_a->top->next)
 		return ;
@@ -36,12 +37,14 @@ void	rra(t_stack	*stack_a, int *is_bench)
 	stack_a->top->next = current;
 	if (!*is_bench)
 		ft_printf(1, "rra\n");
+	rra_op->rra += 1;
 }
 
 void	rrb(t_stack	*stack_b, int *is_bench)
 {
 	t_node	*current;
 	t_node	*prev_last;
+	t_operations_count *rrb_op;
 
 	if (!stack_b || !stack_b->top || !stack_b->top->next)
 		return ;
@@ -52,6 +55,7 @@ void	rrb(t_stack	*stack_b, int *is_bench)
 	stack_b->top->next = current;
 	if (!*is_bench)
 		ft_printf(1, "rrb\n");
+	rrb_op->rrb += 1;
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b, int *is_bench)

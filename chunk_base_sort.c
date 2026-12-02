@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:45:21 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 10:10:51 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:41:27 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int	pb_chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 	return (count);
 }
 
-void	chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench)
+int	chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 
 	int size;
@@ -105,5 +105,6 @@ void	chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 	max += chunk;
 	}
 	count += pb_chunk_based(stack_a, stack_b, is_bench);
+	return (count);
 	// ft_printf(1, "\nthe count of the operatorsis %d\n", count);
 }

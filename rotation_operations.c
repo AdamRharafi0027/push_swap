@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:37:32 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 10:07:10 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:32:13 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ void ra(t_stack *stack_a, int *is_bench)
 {
 	t_node *current;
 	t_node *last;
+	t_operations_count *ra_op;
 
 	if (!stack_a || !stack_a->top || !stack_a->top->next)
 		return;
@@ -36,12 +37,14 @@ void ra(t_stack *stack_a, int *is_bench)
 	current->next = NULL;
 	if (!*is_bench)
 		ft_printf(1, "ra\n");
+	ra_op->ra += 1;
 }
 
 void rb(t_stack *stack_b, int *is_bench)
 {
 	t_node *current;
 	t_node *last;
+	t_operations_count *rb_op;
 
 	if (!stack_b || !stack_b->top || !stack_b->top->next)
 		return;
@@ -52,6 +55,7 @@ void rb(t_stack *stack_b, int *is_bench)
 	current->next = NULL;
 	if (!*is_bench)
 		ft_printf(1, "rb\n");
+	rb_op->rb += 1;
 }
 
 void rr(t_stack *stack_a, t_stack *stack_b, int *is_bench)

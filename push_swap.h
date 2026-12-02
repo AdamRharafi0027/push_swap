@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 10:12:06 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:36:43 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,17 @@ typedef struct s_stack
 	int				size;
 }					t_stack;
 
+typedef struct s_operations_count
+{
+	int	sa;
+	int	sb;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rra;
+	int	rrb;
+}		t_operations_count;
 
 // =========== SWAP OPERATORS =========== //
 void	sa(t_stack *stack_a, int *is_bench);
@@ -51,11 +62,11 @@ void	rrr(t_stack *stack_a, t_stack *stack_b, int *is_bench);
 
 // =========== Srting Algos Functions =========== //
 // ===== Simple :
-void	selection_sort(t_stack *stack_a, t_stack *stack_b, int *is_bench);
+int		selection_sort(t_stack *stack_a, t_stack *stack_b, int *is_bench);
 // ===== Medium :
-void	radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench);
+int		radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench);
 // ===== Complex :
-void	chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench);
+int		chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench);
 // =========== Free Functions =========== //
 void	free_stack(t_stack **stack);
 // =========== Parsing Functions =========== //
@@ -66,15 +77,18 @@ char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		is_duplicated(t_stack *stack_a);
 int		is_sorted(t_stack *stack_a);
 // =========== Disorder Functions =========== //
-int		disorder_check(t_stack *stack_a);
-void	disorder_send(t_stack *stack_a, t_stack *stack_b, int *is_bench);
+float	disorder_check(t_stack *stack_a);
+char	*disorder_send(t_stack *stack_a, t_stack *stack_b, int *is_bench, int *total_ops);
 // =========== ARGS Checker Function =========== //
 void	args_checker(t_stack *stack_a, t_stack *stack_b, char **splited_args);
 // =========== Algo Router Function =========== //
-void	algo_router(char *flag,t_stack *stack_a, t_stack *stack_b, int *is_bench);
+int	algo_router(char *flag,t_stack *stack_a, t_stack *stack_b, int *is_bench);
 // =========== Helper Function =========== //
 int		ft_strcmp(const char *s1, const char *s2);
 void	set_index(t_stack *stack_a);
 int		ft_sqrt(int nb);
+size_t	ft_strlcat(char *dst, const char *src, size_t size);
+// =========== Benchmark Function =========== //
+void	benchmark(float disorder_num, char *strategy, int total_ops);
 
 #endif
