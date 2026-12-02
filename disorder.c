@@ -6,23 +6,23 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:21:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 09:45:42 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:12:19 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	disorder_send(t_stack *stack_a, t_stack *stack_b)
+void	disorder_send(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 	int	disorder;
 
 	disorder = disorder_check(stack_a);
 	if (disorder < 20)
-		algo_router("--simple", stack_a, stack_b);
+		algo_router("--simple", stack_a, stack_b, is_bench);
 	else if ((disorder >= 20) && (disorder < 50))
-		algo_router("--medium", stack_a, stack_b);
+		algo_router("--medium", stack_a, stack_b, is_bench);
 	else
-		algo_router("--complex", stack_a, stack_b);
+		algo_router("--complex", stack_a, stack_b, is_bench);
 
 }
 

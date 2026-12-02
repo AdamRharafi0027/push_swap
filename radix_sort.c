@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:56:15 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 09:47:27 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:11:22 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	calculate_bits(int size)
 	return (index);
 }
 
-void	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
+void	radix_algorithm(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 	int bits;
 	int n_of_bits;
@@ -70,25 +70,22 @@ void	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
 		{
 			if (((stack_a->top->index) & (1 << bits)))
 			{
-				ra(stack_a);
-				// ft_printf(1, "ra\n");
+				ra(stack_a, is_bench);
 				counter++;
 			}
 			else
 			{
-				pb(stack_a, stack_b);
-				// ft_printf(1, "pb\n");
+				pb(stack_a, stack_b, is_bench);
 				counter++;
 			}
 			size--;
 		}
 		while(stack_b->size > 0)
 		{
-			pa(stack_b, stack_a);
-			// ft_printf(1, "pa\n");
+			pa(stack_b, stack_a, is_bench);
 			counter++;
 		}
 		bits++;
 	}
-	ft_printf(1, "radix sort operations : %d\n", counter);
+	// ft_printf(1, "radix sort operations : %d\n", counter);
 }

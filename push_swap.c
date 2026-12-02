@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 09:46:51 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:13:27 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ int	main(int argc, char **argv)
 	t_stack	*stack_b;
 	int 	fail_flag;
 	char **splited_args;
+	int		is_bench;
 
 	splited_args = NULL;
 	if (argc < 2)
@@ -106,9 +107,15 @@ int	main(int argc, char **argv)
 	if (!ft_strcmp("--bench", argv[1]) && (!ft_strcmp("--adaptive", argv[2])
 			|| !ft_strcmp("--simple", argv[2]) || !ft_strcmp("--complex", argv[2])
 			|| !ft_strcmp("--medium", argv[2])))
+		{
 			i += 2;
+			is_bench = 1;
+		}
 	else if (!ft_strcmp("--bench", argv[1]))
-		i++;
+		{
+			i++;
+			is_bench = 1;
+		}
 	else if (!ft_strcmp("--adaptive", argv[1]) || !ft_strcmp("--simple", argv[1]) || !ft_strcmp("--complex", argv[1])
 			|| !ft_strcmp("--medium", argv[1]))
 		i++;
@@ -131,15 +138,15 @@ int	main(int argc, char **argv)
 	// 	disorder_send(stack_a, stack_b);
 	 if (!ft_strcmp(argv[1], "--simple")
 			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--simple")))
-		algo_router("--simple", stack_a, stack_b);
+		algo_router("--simple", stack_a, stack_b, &is_bench);
 	else if (!ft_strcmp(argv[1], "--complex")
 			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--complex")))
-		algo_router("--complex", stack_a, stack_b);
+		algo_router("--complex", stack_a, stack_b, &is_bench);
 	else if (!ft_strcmp(argv[1], "--medium")
 			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--medium")))
-		algo_router("--medium", stack_a, stack_b);
+		algo_router("--medium", stack_a, stack_b, &is_bench);
 	else
-		disorder_send(stack_a, stack_b);
+		disorder_send(stack_a, stack_b, &is_bench);
 	free_all(stack_a, stack_b, splited_args);
 	return (0);
 }

@@ -6,30 +6,30 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 06:58:18 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 09:44:23 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:01:45 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void algo_router(char *flag, t_stack *stack_a, t_stack *stack_b)
+void algo_router(char *flag, t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 		if (ft_strcmp("--simple", flag) == 0)
 		{
 			set_index(stack_a);
-			selection_sort(stack_a, stack_b);
-			return ;
-		}
-		if (ft_strcmp("--complex", flag) == 0)
-		{
-			set_index(stack_a);
-			radix_algorithm(stack_a, stack_b);
+			selection_sort(stack_a, stack_b, is_bench);
 			return ;
 		}
 		if (ft_strcmp("--medium", flag) == 0)
 		{
 			set_index(stack_a);
-			chunk_based(stack_a, stack_b);
+			chunk_based(stack_a, stack_b, is_bench);
+			return ;
+		}
+		if (ft_strcmp("--complex", flag) == 0)
+		{
+			set_index(stack_a);
+			radix_algorithm(stack_a, stack_b, is_bench);
 			return ;
 		}
 
