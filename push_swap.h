@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 16:04:34 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/01 08:00:27 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ void	rrb(t_stack	*stack_a);
 void	rrr(t_stack *stack_a, t_stack *stack_b);
 
 // =========== Srting Algos Functions =========== //
-void	buble_sort(t_stack *stack_a, t_stack *stack_b);
+void	bubble_sort(t_stack *stack_a, t_stack *stack_b);
+void	selection_sort(t_stack *stack_a, t_stack *stack_b);
 void	radix_algorithm(t_stack *stack_a, t_stack *stack_b);
 void	chunk_base_sort(t_stack *stack_a, t_stack *stack_b);
 // =========== Free Functions =========== //
