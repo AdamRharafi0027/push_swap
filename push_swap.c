@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/01 09:17:11 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 09:46:51 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,6 @@ int	main(int argc, char **argv)
 	t_stack	*stack_b;
 	int 	fail_flag;
 	char **splited_args;
-	int		size;
 
 	splited_args = NULL;
 	if (argc < 2)
@@ -102,12 +101,19 @@ int	main(int argc, char **argv)
 	stack_a = initilize_a();
 	stack_b = initilize_b(stack_a);
 	i = 0;
-	size = argc; // 5
 	fail_flag = 0;
-	if (!ft_strcmp("--simple", argv[1]) || !ft_strcmp("--complex", argv[1]) || !ft_strcmp("--medium", argv[1]))
+
+	if (!ft_strcmp("--bench", argv[1]) && (!ft_strcmp("--adaptive", argv[2])
+			|| !ft_strcmp("--simple", argv[2]) || !ft_strcmp("--complex", argv[2])
+			|| !ft_strcmp("--medium", argv[2])))
+			i += 2;
+	else if (!ft_strcmp("--bench", argv[1]))
 		i++;
-	if (!ft_strcmp("--simple", argv[size - 1]) || !ft_strcmp("--complex", argv[size - 1]) || !ft_strcmp("--medium", argv[size - 1]))
-		argc--;
+	else if (!ft_strcmp("--adaptive", argv[1]) || !ft_strcmp("--simple", argv[1]) || !ft_strcmp("--complex", argv[1])
+			|| !ft_strcmp("--medium", argv[1]))
+		i++;
+	// if (!ft_strcmp("--simple", argv[size - 1]) || !ft_strcmp("--complex", argv[size - 1]) || !ft_strcmp("--medium", argv[size - 1]))
+	// 	argc--;
 	while (++i < argc)
 	{
 		parsing(argv[i], stack_a, &fail_flag, splited_args);
@@ -119,24 +125,21 @@ int	main(int argc, char **argv)
 		}
 	}
 	args_checker(stack_a, stack_b, splited_args);
-	if (!ft_strcmp(argv[1], "--simple")|| !ft_strcmp(argv[size - 1], "--simple"))
+
+	// if (!ft_strcmp(argv[1], "--adaptive")
+	// 		|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--adaptive")))
+	// 	disorder_send(stack_a, stack_b);
+	 if (!ft_strcmp(argv[1], "--simple")
+			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--simple")))
 		algo_router("--simple", stack_a, stack_b);
-	if (!ft_strcmp(argv[1], "--complex")|| !ft_strcmp(argv[size - 1], "--complex"))
+	else if (!ft_strcmp(argv[1], "--complex")
+			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--complex")))
 		algo_router("--complex", stack_a, stack_b);
-	if (!ft_strcmp(argv[1], "--medium")|| !ft_strcmp(argv[size - 1], "--medium"))
+	else if (!ft_strcmp(argv[1], "--medium")
+			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--medium")))
 		algo_router("--medium", stack_a, stack_b);
-
-
-	// t_node *cu;
-
-	// cu = stack_a->top;
-	// while (cu)
-	// {
-	// 	ft_printf(1, "%d\n", cu->num);
-	// 	cu = cu->next;
-	// }
-
+	else
+		disorder_send(stack_a, stack_b);
 	free_all(stack_a, stack_b, splited_args);
 	return (0);
 }
-

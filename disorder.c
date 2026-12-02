@@ -6,30 +6,47 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:21:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/28 16:52:08 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 09:45:42 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	disorder_check(t_stack *stack_a)
+void	disorder_send(t_stack *stack_a, t_stack *stack_b)
 {
-	float		mistakes;
-	float		total_pairs;
-	t_node		*nodei;
+	int	disorder;
+
+	disorder = disorder_check(stack_a);
+	if (disorder < 20)
+		algo_router("--simple", stack_a, stack_b);
+	else if ((disorder >= 20) && (disorder < 50))
+		algo_router("--medium", stack_a, stack_b);
+	else
+		algo_router("--complex", stack_a, stack_b);
+
+}
+
+int disorder_check(t_stack *stack_a)
+{
+	float	mistakes;
+	float	total_pairs;
+	t_node	*node;
+	t_node	*node1;
 
 	mistakes = 0;
 	total_pairs = 0;
-	nodei = stack_a->top;
-
-	while (nodei && nodei->next)
+	node = stack_a->top;
+	while (node)
 	{
-		total_pairs++;
-		if (nodei->num > nodei->next->num)
+		node1 = node->next;
+		while (node1)
+		{
+			total_pairs++;
+			if (node->num > node1->num)
 				mistakes++;
-			nodei = nodei->next;
+			node1 = node1->next;
+		}
+		node = node->next;
 	}
-	if (total_pairs == 0)
-		return (0);
-	return ((mistakes / total_pairs)*100);
+	return ((mistakes / total_pairs) * 100);
 }
