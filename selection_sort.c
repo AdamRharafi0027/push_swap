@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 07:09:40 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/01 09:18:19 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 09:17:16 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 			while (small_position > 0)
 			{
 				ra(stack_a);
-				ft_printf(1, "ra\n");
+				// ft_printf(1, "ra\n");
 				counter++;
 				small_position--;
 			}
@@ -62,24 +62,25 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 			while (small_position > 0)
 			{
 				rra(stack_a);
-				ft_printf(1, "rra\n");
+				// ft_printf(1, "rra\n");
 				counter++;
 				small_position--;
 			}
 		}
 		pb(stack_a, stack_b);
-		ft_printf(1, "pb\n");
+		// ft_printf(1, "pb\n");
 		counter++;
 
 	}
 	while (stack_b->top)
 	{
 		rrb(stack_b);
-		ft_printf(1, "rrb\n");
+		// ft_printf(1, "rrb\n");
+		counter++;
 		pa(stack_b, stack_a);
-		ft_printf(1, "pa\n");
+		// ft_printf(1, "pa\n");
 		counter++;
 	}
 
-// ft_printf(1, "selection sort operations : %d\n", counter);
+ft_printf(1, "selection sort operations : %d\n", counter);
 }

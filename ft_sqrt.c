@@ -6,22 +6,20 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 16:02:35 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 16:02:45 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 09:15:41 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_sqrt(int nb)
+#include "push_swap.h"
+
+int	ft_sqrt(int n)
 {
 	int	i;
 
-	if (nb < 0)
-		return (0);
 	i = 0;
-	while (i * i < nb)
+	while (i * i <= n)
 		i++;
-	if (i * i == nb)
-		return (i);
-	return (0);
+	return (i - 1);
 }
