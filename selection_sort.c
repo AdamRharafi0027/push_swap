@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 07:09:40 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 07:40:45 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:39:11 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int return_small_position(t_stack *stack_a)
 	return (position_of_small_num);
 }
 
-void	selection_sort(t_stack *stack_a, t_stack *stack_b)
+int	selection_sort(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 	int small_position;
 
@@ -51,8 +51,7 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 		{
 			while (small_position > 0)
 			{
-				ra(stack_a);
-				// ft_printf(1, "ra\n");
+				ra(stack_a, is_bench);
 				counter++;
 				small_position--;
 			}
@@ -61,26 +60,22 @@ void	selection_sort(t_stack *stack_a, t_stack *stack_b)
 			small_position = stack_a->size - small_position;
 			while (small_position > 0)
 			{
-				rra(stack_a);
-				// ft_printf(1, "rra\n");
+				rra(stack_a, is_bench);
 				counter++;
 				small_position--;
 			}
 		}
-		pb(stack_a, stack_b);
-		// ft_printf(1, "pb\n");
+		pb(stack_a, stack_b, is_bench);
 		counter++;
 
 	}
 	while (stack_b->top)
 	{
-		rrb(stack_b);
-		// ft_printf(1, "rrb\n");
+		rrb(stack_b, is_bench);
 		counter++;
-		pa(stack_b, stack_a);
-		// ft_printf(1, "pa\n");
+		pa(stack_b, stack_a, is_bench);
 		counter++;
 	}
-
-ft_printf(1, "selection sort operations : %d\n", counter);
+	return (counter);
+// ft_printf(1, "selection sort operations : %d\n", counter);
 }

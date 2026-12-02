@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   chunk_base_sort.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 09:45:21 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/02 10:41:27 by arharafi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	find_position(t_node *list)
@@ -27,7 +39,7 @@ int	find_position(t_node *list)
 	return (max_position);
 }
 
-int	pb_chunk_based(t_stack *stack_a, t_stack *stack_b)
+int	pb_chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 	int	position;
 	int	count;
@@ -40,7 +52,7 @@ int	pb_chunk_based(t_stack *stack_a, t_stack *stack_b)
 		{
 			while (position-- > 0)
 			{
-				rb(stack_b);
+				rb(stack_b, is_bench);
 				count++;
 			}
 		}
@@ -49,17 +61,17 @@ int	pb_chunk_based(t_stack *stack_a, t_stack *stack_b)
 			position = stack_b->size - position;
 			while (position-- > 0)
 			{
-				rrb(stack_b);
+				rrb(stack_b, is_bench);
 				count++;
 			}
 		}
-		pa(stack_b, stack_a);
+		pa(stack_b, stack_a, is_bench);
 		count++;
 	}
 	return (count);
 }
 
-void	chunk_based(t_stack *stack_a, t_stack *stack_b)
+int	chunk_based(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 
 	int size;
@@ -79,19 +91,20 @@ void	chunk_based(t_stack *stack_a, t_stack *stack_b)
 		{
 				if (stack_a->top->index >= min && stack_a->top->index <= max)
 				{
-					pb(stack_a, stack_b);
+					pb(stack_a, stack_b, is_bench);
 					count++;
 				}
 				else
 				{
-					ra(stack_a);
+					ra(stack_a, is_bench);
 					count++;
 				}
 			size--;
 		}
-		 min += chunk;
-		 max += chunk;
+		min += chunk;
+	max += chunk;
 	}
-	count += pb_chunk_based(stack_a, stack_b);
-	ft_printf(1, "\nthe count of the operatorsis %d\n", count);
+	count += pb_chunk_based(stack_a, stack_b, is_bench);
+	return (count);
+	// ft_printf(1, "\nthe count of the operatorsis %d\n", count);
 }

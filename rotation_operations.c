@@ -6,43 +6,58 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:37:32 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/27 10:48:16 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:32:13 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static t_node	*get_last_node(t_stack *stackA)
+static t_node *get_last_node(t_stack *stack_a)
 {
-	t_node	*node;
+	t_node *node;
 
-	node = stackA->top;
+	node = stack_a->top;
 	while (node->next != NULL)
 		node = node->next;
 	return (node);
 }
 
-void	ra(t_stack	*stackA)
+void ra(t_stack *stack_a, int *is_bench)
 {
-	t_node	*current;
-	t_node	*last;
+	t_node *current;
+	t_node *last;
 
-	if (!stackA || !stackA->top || !stackA->top->next)
-		return ;
-	current = stackA->top;
-	last = get_last_node(stackA);
-	stackA->top = current->next;
+	if (!stack_a || !stack_a->top || !stack_a->top->next)
+		return;
+	current = stack_a->top;
+	last = get_last_node(stack_a);
+	stack_a->top = current->next;
 	last->next = current;
 	current->next = NULL;
+	if (!*is_bench)
+		ft_printf(1, "ra\n");
+	stack_a->op_count.ra++;
 }
 
-void	rb(t_stack	*stackB)
+void rb(t_stack *stack_b, int *is_bench)
 {
-	ra(stackB);
+	t_node *current;
+	t_node *last;
+
+	if (!stack_b || !stack_b->top || !stack_b->top->next)
+		return;
+	current = stack_b->top;
+	last = get_last_node(stack_b);
+	stack_b->top = current->next;
+	last->next = current;
+	current->next = NULL;
+	if (!*is_bench)
+		ft_printf(1, "rb\n");
+	stack_b->op_count.rb++;
 }
 
-void	rr(t_stack *stackA, t_stack *stackB)
+void rr(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
-	ra(stackA);
-	rb(stackB);
+	ra(stack_a, is_bench);
+	rb(stack_b, is_bench);
 }
