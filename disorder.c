@@ -12,24 +12,24 @@
 
 #include "push_swap.h"
 
-char	*disorder_send(t_stack *stack_a, t_stack *stack_b, int *is_bench, int *total_ops)
+char	*disorder_send(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 	int	disorder;
 
 	disorder = disorder_check(stack_a);
 	if (disorder < 20)
 	{
-		*total_ops = algo_router("--simple", stack_a, stack_b, is_bench);
+		algo_router("--simple", stack_a, stack_b, is_bench);
 		return ("adaptive / O(n2)");
 	}
 	else if ((disorder >= 20) && (disorder < 50))
 	{
-		*total_ops = algo_router("--medium", stack_a, stack_b, is_bench);
+		algo_router("--medium", stack_a, stack_b, is_bench);
 		return ("adaptive / O(n√n)");
 	}
 	else
 	{
-		*total_ops = algo_router("--complex", stack_a, stack_b, is_bench);
+		algo_router("--complex", stack_a, stack_b, is_bench);
 		return ("adaptive / O(n log n)");
 	}
 }

@@ -70,6 +70,8 @@ static t_stack *initilize_a(void)
 	if (!stack_a)
 		exit (1);
 	stack_a->top = NULL;
+	stack_a->size = 0;
+	stack_a->op_count = (t_operations_count){0};
 	return (stack_a);
 }
 static t_stack *initilize_b(t_stack *stack_a)
@@ -83,6 +85,8 @@ static t_stack *initilize_b(t_stack *stack_a)
 		exit (1);
 	}
 	stack_b->top = NULL;
+	stack_b->size = 0;
+	stack_b->op_count = (t_operations_count){0};
 	return (stack_b);
 }
 
@@ -134,32 +138,31 @@ int	main(int argc, char **argv)
 	args_checker(stack_a, stack_b, splited_args);
 
 float n = disorder_check(stack_a);
-char strategy[100];
-int total_ops = 0;
+char strategy[100] = {0};
 
 	if (!ft_strcmp(argv[1], "--simple")
 			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--simple")))
 	{
-		total_ops = algo_router("--simple", stack_a, stack_b, &is_bench);
+		algo_router("--simple", stack_a, stack_b, &is_bench);
 		ft_strlcat(strategy, "simple / O(n2)", 100);
 	}
 	else if (!ft_strcmp(argv[1], "--medium")
 			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--medium")))
 	{
-		total_ops = algo_router("--medium", stack_a, stack_b, &is_bench);
+		algo_router("--medium", stack_a, stack_b, &is_bench);
 		ft_strlcat(strategy, "medium / O(n√n)", 100);
 	}
 	else if (!ft_strcmp(argv[1], "--complex")
 			|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--complex")))
 	{
-		total_ops = algo_router("--complex", stack_a, stack_b, &is_bench);
+		algo_router("--complex", stack_a, stack_b, &is_bench);
 		ft_strlcat(strategy, "complex / O(n log n)", 100);
 	}
 	else
-		ft_strlcat(strategy, disorder_send(stack_a, stack_b, &is_bench, &total_ops), 100);
+		ft_strlcat(strategy, disorder_send(stack_a, stack_b, &is_bench), 100);
 
 	if (is_bench)
-		benchmark(n, strategy, total_ops);
+		benchmark(n, strategy, stack_a, stack_b);
 
 	free_all(stack_a, stack_b, splited_args);
 	return (0);

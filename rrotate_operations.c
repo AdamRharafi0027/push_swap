@@ -26,7 +26,6 @@ void	rra(t_stack	*stack_a, int *is_bench)
 {
 	t_node	*current;
 	t_node	*prev_last;
-	t_operations_count *rra_op;
 
 	if (!stack_a || !stack_a->top || !stack_a->top->next)
 		return ;
@@ -37,14 +36,13 @@ void	rra(t_stack	*stack_a, int *is_bench)
 	stack_a->top->next = current;
 	if (!*is_bench)
 		ft_printf(1, "rra\n");
-	rra_op->rra += 1;
+	stack_a->op_count.rra++;
 }
 
 void	rrb(t_stack	*stack_b, int *is_bench)
 {
 	t_node	*current;
 	t_node	*prev_last;
-	t_operations_count *rrb_op;
 
 	if (!stack_b || !stack_b->top || !stack_b->top->next)
 		return ;
@@ -55,7 +53,7 @@ void	rrb(t_stack	*stack_b, int *is_bench)
 	stack_b->top->next = current;
 	if (!*is_bench)
 		ft_printf(1, "rrb\n");
-	rrb_op->rrb += 1;
+	stack_b->op_count.rrb++;
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b, int *is_bench)

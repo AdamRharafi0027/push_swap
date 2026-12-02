@@ -15,7 +15,6 @@
 void pa(t_stack *stack_b, t_stack *stack_a, int *is_bench)
 {
 	t_node 				*node1;
-	t_operations_count *pa_op;
 
 	if (!stack_b || !stack_b->top)
 	{
@@ -29,13 +28,12 @@ void pa(t_stack *stack_b, t_stack *stack_a, int *is_bench)
 	stack_b->size--;
 	if (!*is_bench)
 		ft_printf(1, "pa\n");
-	pa_op->pa += 1;
+	stack_a->op_count.pa++;
 }
 
 void pb(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 {
 	t_node *node1;
-	t_operations_count *pb_op;
 
 	if (!stack_a || !stack_a->top)
 	{
@@ -49,5 +47,5 @@ void pb(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 	stack_a->size--;
 	if (!*is_bench)
 		ft_printf(1, "pb\n");
-	pb_op->pb += 1;
+	stack_b->op_count.pb++;
 }

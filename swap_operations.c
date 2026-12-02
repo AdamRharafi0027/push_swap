@@ -16,7 +16,6 @@ void	sa(t_stack *stack_a, int *is_bench)
 {
 	t_node	*node2;
 	t_node	*node1;
-	t_operations_count *sa_op;
 
 	if (!stack_a || !stack_a->top || !stack_a->top->next)
 		return ;
@@ -29,14 +28,13 @@ void	sa(t_stack *stack_a, int *is_bench)
 	stack_a->top = node2;
 	if (!*is_bench)
 		ft_printf(1, "sa\n");
-	sa_op->sa += 1;
+	stack_a->op_count.sa++;
 }
 
 void	sb(t_stack *stack_b, int *is_bench)
 {
 	t_node	*node2;
 	t_node	*node1;
-	t_operations_count *sb_op;
 
 	if (!stack_b || !stack_b->top || !stack_b->top->next)
 		return ;
@@ -49,7 +47,7 @@ void	sb(t_stack *stack_b, int *is_bench)
 	stack_b->top = node2;
 	if (!*is_bench)
 		ft_printf(1, "sb\n");
-	sb_op->sb += 1;
+	stack_b->op_count.sb++;
 }
 
 void	ss(t_stack *stack_a, t_stack *stack_b, int *is_bench)

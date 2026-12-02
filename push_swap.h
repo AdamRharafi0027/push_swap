@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 11:36:43 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:43:34 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,6 @@ typedef struct s_node
 	struct s_node	*next;
 }					t_node;
 
-typedef struct s_stack
-{
-	t_node			*top;
-	int				size;
-}					t_stack;
-
 typedef struct s_operations_count
 {
 	int	sa;
@@ -43,6 +37,13 @@ typedef struct s_operations_count
 	int	rra;
 	int	rrb;
 }		t_operations_count;
+
+typedef struct s_stack
+{
+	t_node				*top;
+	int					size;
+	t_operations_count	op_count;
+}					t_stack;
 
 // =========== SWAP OPERATORS =========== //
 void	sa(t_stack *stack_a, int *is_bench);
@@ -78,7 +79,7 @@ int		is_duplicated(t_stack *stack_a);
 int		is_sorted(t_stack *stack_a);
 // =========== Disorder Functions =========== //
 float	disorder_check(t_stack *stack_a);
-char	*disorder_send(t_stack *stack_a, t_stack *stack_b, int *is_bench, int *total_ops);
+char	*disorder_send(t_stack *stack_a, t_stack *stack_b, int *is_bench);
 // =========== ARGS Checker Function =========== //
 void	args_checker(t_stack *stack_a, t_stack *stack_b, char **splited_args);
 // =========== Algo Router Function =========== //
@@ -89,6 +90,7 @@ void	set_index(t_stack *stack_a);
 int		ft_sqrt(int nb);
 size_t	ft_strlcat(char *dst, const char *src, size_t size);
 // =========== Benchmark Function =========== //
-void	benchmark(float disorder_num, char *strategy, int total_ops);
+void	benchmark(float disorder_num, char *strategy,
+			t_stack *stack_a, t_stack *stack_b);
 
 #endif
