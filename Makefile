@@ -14,7 +14,6 @@ SRC =	./swap_operations.c \
 		./push_swap.c \
 		./utils.c\
 		./free_stack.c\
-		./buble_sort.c\
 		./disorder.c\
 		./algo_router.c\
 		./args_checker.c\
@@ -22,6 +21,7 @@ SRC =	./swap_operations.c \
 		./radix_sort.c\
 		./chunk_base_sort.c\
 		./ft_sqrt.c\
+		./selection_sort.c\
 
 OBJ = $(SRC:.c=.o)
 

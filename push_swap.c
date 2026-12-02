@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/30 16:06:20 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/01 09:17:11 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,6 +125,17 @@ int	main(int argc, char **argv)
 		algo_router("--complex", stack_a, stack_b);
 	if (!ft_strcmp(argv[1], "--medium")|| !ft_strcmp(argv[size - 1], "--medium"))
 		algo_router("--medium", stack_a, stack_b);
+
+
+	// t_node *cu;
+
+	// cu = stack_a->top;
+	// while (cu)
+	// {
+	// 	ft_printf(1, "%d\n", cu->num);
+	// 	cu = cu->next;
+	// }
+
 	free_all(stack_a, stack_b, splited_args);
 	return (0);
 }
