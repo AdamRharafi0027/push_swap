@@ -1,62 +1,55 @@
-run_test ""               => split done
-run_test " "              => split done
-run_test "     "          => split done
-run_test "10    20     30"=> split done
-run_test "  10 20 30  "   => split done
-run_test "10 20 30"       => split done
-run_test "10 20 x"        => split done
+run_test ""
+run_test " "
+run_test "     "
+run_test "10    20     30"
+run_test "  10 20 30  "
+run_test "10 20 30"
+run_test "10 20 x"
 
-run_test 10 "20 30" 40 => split & => atoi done
+run_test 10 "20 30" 40
 
 
-run_test 0             => atoi done
-run_test +10           => atoi done
-run_test -10           => atoi done
-run_test 10 20 30      => atoi done
-run_test -2147483648   => atoi done
-run_test 2147483647    => atoi done
-run_test abc           => atoi done
-run_test 12abc         => atoi done
-run_test abc12         => atoi done
-run_test 12.5          => atoi done
-run_test 1a2           => atoi done
-run_test "@"           => atoi done
-run_test +             => atoi done
-run_test -             => atoi done
-run_test ++10          => atoi done
-run_test --10          => atoi done
-run_test +-10          => atoi done
-run_test -+10          => atoi done
+run_test 0
+run_test +10
+run_test -10
+run_test 10 20 30
+run_test -2147483648
+run_test 2147483647
+run_test abc
+run_test 12abc
+run_test abc12
+run_test 12.5
+run_test 1a2
+run_test "@"
+run_test +
+run_test -
+run_test ++10
+run_test --10
+run_test +-10
+run_test -+10
 
 # 5. Integer overflow
-run_test 2147483648             => atoi & check done
-run_test -2147483649            => atoi & check done
-run_test 999999999999999999999  => atoi & check done
-run_test -999999999999999999999 => atoi & check done
+run_test 2147483648
+run_test -2147483649
+run_test 999999999999999999999
+run_test -999999999999999999999
 
 # 6. Duplicates
-run_test 10 10          => dup check done
-run_test 0 0            => dup check done
-run_test "10 20 10"     => dup check done
-run_test 10 "20 30" 20  => dup check done
-run_test +10 10         => dup check done
-run_test 0 -0           => dup check done
+run_test 10 10
+run_test 0 0
+run_test "10 20 10"
+run_test 10 "20 30" 20
+run_test +10 10
+run_test 0 -0
 
 # 7. Sorted and reverse sorted
-run_test 1 2 3 4 5  => sorted check
-run_test 5 4 3 2 1  => sorted check
+run_test 1 2 3 4 5
+run_test 5 4 3 2 1
 
 # 8. Special cases
-run_test 42     => atoi done
-run_test 2 1    => atoi done
-run_test 00010  => atoi done
-run_test +00010 => atoi done
-run_test -00010 => atoi done
+run_test 42
+run_test 2 1
+run_test 00010
+run_test +00010
+run_test -00010
 
-
-check functions
-	- atoi with long handle
-	- split for the string contain spaces
-	- duplicated check
-	- sorted numbers check
-	- overflow check

@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:37:32 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 11:32:13 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:37:01 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static t_node *get_last_node(t_stack *stack_a)
 	return (node);
 }
 
-void ra(t_stack *stack_a, int *is_bench)
+void ra(t_stack *stack_a)
 {
 	t_node *current;
 	t_node *last;
@@ -34,12 +34,11 @@ void ra(t_stack *stack_a, int *is_bench)
 	stack_a->top = current->next;
 	last->next = current;
 	current->next = NULL;
-	if (!*is_bench)
-		ft_printf(1, "ra\n");
+	ft_printf(1, "ra\n");
 	stack_a->op_count.ra++;
 }
 
-void rb(t_stack *stack_b, int *is_bench)
+void rb(t_stack *stack_b)
 {
 	t_node *current;
 	t_node *last;
@@ -51,13 +50,12 @@ void rb(t_stack *stack_b, int *is_bench)
 	stack_b->top = current->next;
 	last->next = current;
 	current->next = NULL;
-	if (!*is_bench)
-		ft_printf(1, "rb\n");
+	ft_printf(1, "rb\n");
 	stack_b->op_count.rb++;
 }
 
-void rr(t_stack *stack_a, t_stack *stack_b, int *is_bench)
+void rr(t_stack *stack_a, t_stack *stack_b)
 {
-	ra(stack_a, is_bench);
-	rb(stack_b, is_bench);
+	ra(stack_a);
+	rb(stack_b);
 }

@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 07:09:40 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 10:39:11 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:37:53 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int return_small_position(t_stack *stack_a)
 	return (position_of_small_num);
 }
 
-int	selection_sort(t_stack *stack_a, t_stack *stack_b, int *is_bench)
+int	selection_sort(t_stack *stack_a, t_stack *stack_b)
 {
 	int small_position;
 
@@ -51,7 +51,7 @@ int	selection_sort(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 		{
 			while (small_position > 0)
 			{
-				ra(stack_a, is_bench);
+				ra(stack_a);
 				counter++;
 				small_position--;
 			}
@@ -60,20 +60,20 @@ int	selection_sort(t_stack *stack_a, t_stack *stack_b, int *is_bench)
 			small_position = stack_a->size - small_position;
 			while (small_position > 0)
 			{
-				rra(stack_a, is_bench);
+				rra(stack_a);
 				counter++;
 				small_position--;
 			}
 		}
-		pb(stack_a, stack_b, is_bench);
+		pb(stack_a, stack_b);
 		counter++;
 
 	}
 	while (stack_b->top)
 	{
-		rrb(stack_b, is_bench);
+		rrb(stack_b);
 		counter++;
-		pa(stack_b, stack_a, is_bench);
+		pa(stack_b, stack_a);
 		counter++;
 	}
 	return (counter);
