@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: majnaou <majnaou@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:55:46 by majnaou           #+#    #+#             */
-/*   Updated: 2026/11/13 16:51:15 by majnaou          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:34:11 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,6 @@ int	print_str(char *s, int fd);
 int	print_digit(long digit, int base, char *b, int fd);
 int	print_void(void *n, unsigned long base, char *b, int fd);
 int	print_unsigned(unsigned int digit, unsigned int base, char *b, int fd);
+int	print_float(double n, int fd);
 
 #endif

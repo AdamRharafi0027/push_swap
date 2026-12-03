@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 08:02:53 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 12:30:06 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:37:17 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,10 @@ static int	count_operations(t_stack *stack_a, t_stack *stack_b)
 		+ stack_a->op_count.rra + stack_b->op_count.rrb);
 }
 
-void	benchmark(int disorder_num, char *strategy,
+void	benchmark(float disorder_num, char *strategy,
 		t_stack *stack_a, t_stack *stack_b)
 {
-	ft_printf(2, "[bench] disorder : %d\n", disorder_num);
+	ft_printf(2, "[bench] disorder : %f%%\n", disorder_num);
 	ft_printf(2, "[bench] strategy : %s\n", strategy);
 	ft_printf(2, "[bench] total_ops : %d\n",
 		count_operations(stack_a, stack_b));

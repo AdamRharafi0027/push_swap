@@ -24,6 +24,8 @@ SRC =	./swap_operations.c \
 		./selection_sort.c\
 		./benchmark.c\
 		./ft_strlcat.c\
+		./handle_stack.c\
+		./ft_strcpy.c\
 
 OBJ = $(SRC:.c=.o)
 

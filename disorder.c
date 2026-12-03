@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:21:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 13:45:31 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:32:35 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ char	*disorder_send(t_stack *stack_a, t_stack *stack_b)
 	}
 }
 
-int disorder_check(t_stack *stack_a)
+float	disorder_check(t_stack *stack_a)
 {
 	float	mistakes;
 	float	total_pairs;

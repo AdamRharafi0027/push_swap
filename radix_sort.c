@@ -6,17 +6,17 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:56:15 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 13:37:28 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:26:17 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void set_index(t_stack *stack_a)
+void	set_index(t_stack *stack_a)
 {
-	t_node *current_node;
-	t_node *next_node;
-	int index;
+	t_node	*current_node;
+	t_node	*next_node;
+	int		index;
 
 	if (!stack_a)
 		return ;
@@ -25,9 +25,9 @@ void set_index(t_stack *stack_a)
 	{
 		next_node = stack_a->top;
 		index = 0;
-		while(next_node)
+		while (next_node)
 		{
-			if(current_node->num > next_node->num)
+			if (current_node->num > next_node->num)
 				index++;
 			next_node = next_node->next;
 		}
@@ -38,11 +38,10 @@ void set_index(t_stack *stack_a)
 
 int	calculate_bits(int size)
 {
-	int max_index;
-	int index;
+	int	max_index;
+	int	index;
 
 	max_index = size - 1;
-
 	index = 0;
 	while (max_index)
 	{
@@ -52,14 +51,11 @@ int	calculate_bits(int size)
 	return (index);
 }
 
-int	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
+void	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
 {
-	int bits;
-	int n_of_bits;
-	int size;
-
-	int counter = 0;
-
+	int	bits;
+	int	n_of_bits;
+	int	size;
 
 	n_of_bits = calculate_bits(stack_a->size);
 	bits = 0;
@@ -69,24 +65,13 @@ int	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
 		while (size > 0)
 		{
 			if (((stack_a->top->index) & (1 << bits)))
-			{
 				ra(stack_a);
-				counter++;
-			}
 			else
-			{
 				pb(stack_a, stack_b);
-				counter++;
-			}
 			size--;
 		}
-		while(stack_b->size > 0)
-		{
+		while (stack_b->size > 0)
 			pa(stack_b, stack_a);
-			counter++;
-		}
 		bits++;
 	}
-	return (counter);
-	// ft_printf(1, "radix sort operations : %d\n", counter);
 }

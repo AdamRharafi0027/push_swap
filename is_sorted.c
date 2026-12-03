@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:47:34 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 15:53:09 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:49:35 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,10 @@ int	is_sorted(t_stack *stack)
 		return (0);
 	if (!stack->top)
 		return (1);
-	node = stack->top; // node 1
-	while (node->next) // check next node
+	node = stack->top;
+	while (node->next)
 	{
-		current = node->next; // next  node [i+1]
+		current = node->next;
 		if (node->num > current->num)
 			return (0);
 		node = node->next;

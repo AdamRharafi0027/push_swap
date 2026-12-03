@@ -6,12 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 11:52:28 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/21 11:52:37 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:01:23 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 static unsigned int	ft_is_sep(char c, char sep)
 {
@@ -77,7 +76,7 @@ char	**ft_split(char const *s, char c)
 			j++;
 		dest[i] = ft_substr(s, j, ft_count_words(s, c, j));
 		if (!dest[i])
-			return (ft_free_all(dest, ft_get_size(s, c)));
+			return (ft_free_all(dest, i));
 		j += ft_count_words(s, c, j) + 1;
 		i++;
 	}
