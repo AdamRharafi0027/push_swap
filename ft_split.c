@@ -76,7 +76,7 @@ char	**ft_split(char const *s, char c)
 			j++;
 		dest[i] = ft_substr(s, j, ft_count_words(s, c, j));
 		if (!dest[i])
-			return (ft_free_all(dest, ft_get_size(s, c)));
+			return (ft_free_all(dest, i));
 		j += ft_count_words(s, c, j) + 1;
 		i++;
 	}

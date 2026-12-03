@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 15:08:13 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 08:02:38 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,11 +103,11 @@ int	main(int argc, char **argv)
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 
+	if (argc < 2)
+		return (1);
 	stack_a = initilize_a();
 	stack_b = initilize_b(stack_a);
 	ft_strcpy(strategy, "");
-	if (argc < 2)
-		return (1);
 	is_bench = 0;
 	push_swap(argv, &is_bench, stack_a, stack_b);
 	n = disorder_check(stack_a);
