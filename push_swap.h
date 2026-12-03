@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 07:38:52 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:33:22 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		is_duplicated(t_stack *stack_a);
 int		is_sorted(t_stack *stack_a);
 // =========== Disorder Functions =========== //
-int		disorder_check(t_stack *stack_a);
+float	disorder_check(t_stack *stack_a);
 char	*disorder_send(t_stack *stack_a, t_stack *stack_b);
 // =========== ARGS Checker Function =========== //
 void	args_checker(t_stack *stack_a, t_stack *stack_b, char **splited_args);
@@ -91,7 +91,7 @@ int		ft_sqrt(int nb);
 size_t	ft_strlcat(char *dst, const char *src, size_t size);
 char	*ft_strcpy(char *s1, char *s2);
 // =========== Benchmark Function =========== //
-void	benchmark(int disorder_num, char *strategy,
+void	benchmark(float disorder_num, char *strategy,
 			t_stack *stack_a, t_stack *stack_b);
 // =========== Handle Stack Functions =========== //
 t_stack	*initilize_a(void);

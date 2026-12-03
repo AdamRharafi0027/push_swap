@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   print_format.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: majnaou <majnaou@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:59:33 by majnaou           #+#    #+#             */
-/*   Updated: 2026/11/13 10:30:59 by majnaou          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:39:53 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ int	print_format(char format, va_list ap, int fd)
 		return (print_digit(va_arg(ap, int), 10, DECIMAL_BASE, fd));
 	else if (format == 'x')
 		return (print_digit(va_arg(ap, unsigned int), 16, HEXA_LOWER, fd));
-	else if (format == 'X')
-		return (print_digit(va_arg(ap, unsigned int), 16, HEXA_UPEER, fd));
+	else if (format == 'f')
+		return (print_float(va_arg(ap, double), fd));
 	else if (format == 'u')
 		return (print_unsigned(va_arg(ap, unsigned int), 10, DECIMAL_BASE, fd));
 	else if (format == 'p')

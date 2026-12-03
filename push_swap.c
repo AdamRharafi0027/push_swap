@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 10:27:33 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:38:33 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ static void	push_swap(char **argv, int *is_bench,
 int	main(int argc, char **argv)
 {
 	int		is_bench;
-	int		n;
+	float	n;
 	char	strategy[100];
 	t_stack	*stack_a;
 	t_stack	*stack_b;
