@@ -1,0 +1,14 @@
+adam - Work :
+	parsing
+	selection_sort
+	benchmark
+
+
+
+
+
+moad - work :
+	set_index
+	radix_algorithm
+	chunk_based
+	disorder

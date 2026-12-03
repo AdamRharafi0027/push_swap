@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 08:02:38 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:27:33 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,19 +45,22 @@ static void	first_args_check(char **argv, int *i, int *is_bench)
 static void	second_arg_check(char **argv, char *strategy,
 	t_stack *stack_a, t_stack *stack_b)
 {
-	if ((!ft_strcmp("--simple", argv[1]) && !ft_strcmp("--bench", argv[2]))
+	if (!ft_strcmp("--simple", argv[1])
+		|| (!ft_strcmp("--simple", argv[1]) && !ft_strcmp("--bench", argv[2]))
 		|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp("--simple", argv[2])))
 	{
 		algo_router("--simple", stack_a, stack_b);
 		ft_strlcat(strategy, "simple / O(n2)", 22);
 	}
-	else if ((!ft_strcmp(argv[1], "--medium") && !ft_strcmp("--bench", argv[2]))
+	else if (!ft_strcmp("--medium", argv[1]) || (!ft_strcmp(argv[1], "--medium")
+			&& !ft_strcmp("--bench", argv[2]))
 		|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--medium")))
 	{
 		algo_router("--medium", stack_a, stack_b);
 		ft_strlcat(strategy, "medium / O(n√n)", 22);
 	}
-	else if ((!ft_strcmp(argv[1], "--complex")
+	else if (!ft_strcmp("--complex", argv[1])
+		|| (!ft_strcmp(argv[1], "--complex")
 			&& !ft_strcmp("--bench", argv[2]))
 		|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp(argv[2], "--complex")))
 	{
@@ -111,6 +114,7 @@ int	main(int argc, char **argv)
 	is_bench = 0;
 	push_swap(argv, &is_bench, stack_a, stack_b);
 	n = disorder_check(stack_a);
+	set_index(stack_a);
 	second_arg_check(argv, strategy, stack_a, stack_b);
 	if (is_bench)
 		benchmark(n, strategy, stack_a, stack_b);

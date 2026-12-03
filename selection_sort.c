@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 07:09:40 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 15:56:01 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/03 10:26:29 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	return_small_position(t_stack *stack_a)
 	size = stack_a->size;
 	while (size)
 	{
-		if (node->num > small_num)
+		if (node->num < small_num)
 		{
 			small_num = node->num;
 			position_of_small_num = i;
@@ -42,10 +42,7 @@ static int	return_small_position(t_stack *stack_a)
 static void	repush_stack_a(t_stack *stack_a, t_stack *stack_b)
 {
 	while (stack_b->top)
-	{
-		rrb(stack_b);
 		pa(stack_b, stack_a);
-	}
 }
 
 void	selection_sort(t_stack *stack_a, t_stack *stack_b)
