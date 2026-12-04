@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 08:11:39 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:25:38 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,10 @@ static void	is_contain_space(char *argv, char **splited_args,
 	size_t	i;
 
 	splited_args = ft_split(argv, ' ');
-	if (!splited_args)
+	if (!splited_args || !*splited_args)
 	{
 		*fail_flag = 1;
+		free(splited_args);
 		return ;
 	}
 	i = 0;
