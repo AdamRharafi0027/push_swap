@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 10:38:33 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:21:00 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	second_arg_check(char **argv, char *strategy,
 		|| (!ft_strcmp("--bench", argv[1]) && !ft_strcmp("--simple", argv[2])))
 	{
 		algo_router("--simple", stack_a, stack_b);
-		ft_strlcat(strategy, "simple / O(n2)", 22);
+		ft_strlcat(strategy, "simple / O(n^2)", 22);
 	}
 	else if (!ft_strcmp("--medium", argv[1]) || (!ft_strcmp(argv[1], "--medium")
 			&& !ft_strcmp("--bench", argv[2]))
@@ -87,7 +87,7 @@ static void	push_swap(char **argv, int *is_bench,
 		parsing(argv[i], stack_a, &fail_flag, splited_args);
 		if (fail_flag == 1)
 		{
-			ft_printf(2, "ERROR\n");
+			ft_printf(2, "Error\n");
 			free_all(stack_a, stack_b);
 			free(splited_args);
 			exit (1);
@@ -106,13 +106,18 @@ int	main(int argc, char **argv)
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 
-	if (argc < 2)
+	if (argc <= 2)
 		return (1);
 	stack_a = initilize_a();
 	stack_b = initilize_b(stack_a);
 	ft_strcpy(strategy, "");
 	is_bench = 0;
 	push_swap(argv, &is_bench, stack_a, stack_b);
+	if (stack_a->size == 1)
+	{
+		free_all(stack_a, stack_b);
+		return (1);
+	}
 	n = disorder_check(stack_a);
 	set_index(stack_a);
 	second_arg_check(argv, strategy, stack_a, stack_b);

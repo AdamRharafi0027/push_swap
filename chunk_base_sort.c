@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:45:21 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 10:25:30 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:30:12 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,16 @@ void	pb_chunk_based(t_stack *stack_a, t_stack *stack_b)
 		}
 		pa(stack_b, stack_a);
 	}
+}
+
+static int	ft_sqrt(int n)
+{
+	int	i;
+
+	i = 0;
+	while (i * i <= n)
+		i++;
+	return (i - 1);
 }
 
 void	chunk_based(t_stack *stack_a, t_stack *stack_b)
