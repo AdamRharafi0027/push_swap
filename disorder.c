@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:21:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 10:32:35 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:30:53 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ char	*disorder_send(t_stack *stack_a, t_stack *stack_b)
 	if (disorder < 20)
 	{
 		algo_router("--simple", stack_a, stack_b);
-		return ("adaptive / O(n2)");
+		return ("adaptive / O(n^2)");
 	}
 	else if ((disorder >= 20) && (disorder < 50))
 	{

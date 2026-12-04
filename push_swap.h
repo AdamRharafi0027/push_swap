@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 09:17:29 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:30:55 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,6 @@ void	algo_router(char *flag, t_stack *stack_a, t_stack *stack_b);
 // =========== Helper Function =========== //
 int		ft_strcmp(const char *s1, const char *s2);
 void	set_index(t_stack *stack_a);
-int		ft_sqrt(int nb);
 size_t	ft_strlcat(char *dst, const char *src, size_t size);
 char	*ft_strcpy(char *s1, char *s2);
 // =========== Benchmark Function =========== //

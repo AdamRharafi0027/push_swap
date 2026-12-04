@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 09:25:38 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:31:30 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,7 @@ static void	helper_atoi_checker(long number, size_t to_atoi_len,
 {
 	if (number == 0)
 	{
-		if (to_atoi_len <= (size_t)number)
-			return ;
-		else if (to_atoi_len == 1)
+		if (to_atoi_len == 1)
 		{
 			if (ft_isdigit(to_atoi[0]))
 				return ;
@@ -73,13 +71,7 @@ static int	ft_atoi_checker(char *to_atoi, int *fail_flag)
 	helper_atoi_checker(number, to_atoi_len, to_atoi, fail_flag);
 	if (*fail_flag == 1)
 		return (0);
-	if (number * 1 == number)
-		return (1);
-	else
-	{
-		*fail_flag = 1;
-		return (0);
-	}
+	return (1);
 }
 
 static void	is_contain_space(char *argv, char **splited_args,

@@ -20,7 +20,6 @@ SRC =	./swap_operations.c \
 		./ft_strcmp.c\
 		./radix_sort.c\
 		./chunk_base_sort.c\
-		./ft_sqrt.c\
 		./selection_sort.c\
 		./benchmark.c\
 		./ft_strlcat.c\
