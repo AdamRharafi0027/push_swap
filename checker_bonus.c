@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:38:26 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 11:31:13 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:50:50 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,25 @@ static void	checker(char **argv, t_stack *stack_a, t_stack *stack_b)
 	free(splited_args);
 }
 
+
+int	is_valid_operator(char *operator)
+{
+	size_t	operator_len;
+
+	operator_len = ft_strlen_bonus(operator);
+	if (!ft_strncmp_bonus(operator, "sa", operator_len))
+	{
+
+	}
+}
+
 int	main(int argc, char **argv)
 {
-	t_stack	*stack_a;
-	t_stack	*stack_b;
-	t_node	*current;
-	char	*line;
-	// char	**operators;
+	t_stack		*stack_a;
+	t_stack		*stack_b;
+	t_node		*current;
+	char		*line;
+	t_operators	**operators;
 
 	if (argc <= 2)
 		return (1);

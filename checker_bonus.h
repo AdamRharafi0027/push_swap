@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:38:43 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 11:26:17 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:49:05 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,11 @@ typedef struct s_stack
 	int					size;
 }					t_stack;
 
+typedef struct s_operators
+{
+	char	*op;
+}		t_operators;
+
 // =========== SWAP OPERATORS =========== //
 void	sa_bonus(t_stack *stack_a);
 void	sb_bonus(t_stack *stack_b);
@@ -56,6 +61,7 @@ char	*ft_strchr_bonus(const char *s, int c);
 char	*ft_substr_bonus(char const *s, unsigned int start, size_t len);
 void	args_checker_bonus(t_stack *stack_a, t_stack *stack_b, char **splited_args);
 float	disorder_check_bonus(t_stack *stack_a);
+int		ft_strncmp_bonus(const char *s1, const char *s2, size_t n);
 // =========== Parsing & Parsing Helper Functions =========== //
 int		checker_parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args);
 char	**ft_split_bonus(char const *s, char c);

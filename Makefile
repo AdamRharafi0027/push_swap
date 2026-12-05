@@ -41,6 +41,7 @@ BONUS_SRC =	./checker_bonus.c\
 			./disorder_bonus.c\
 			./get_next_op_utils_bonus.c\
 			./get_next_op_bonus.c\
+			./ft_strncmp_bonus.c\
 
 
 BONUS_OBJ = $(BONUS_SRC:.c=.o)
