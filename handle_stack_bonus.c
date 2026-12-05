@@ -5,14 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 20:39:29 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 20:42:31 by arharafi         ###   ########.fr       */
+/*   Created: 2026/12/02 14:28:29 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/05 11:14:17 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-static t_node	*create_node_bonus(int number, t_stack *stack_a)
+static t_node	*create_node(int number, t_stack *stack_a)
 {
 	t_node	*node;
 
@@ -25,7 +25,7 @@ static t_node	*create_node_bonus(int number, t_stack *stack_a)
 	return (node);
 }
 
-static void	ft_lstadd_back_bonus(t_stack *stack, t_node *new)
+static void	ft_lstadd_back(t_stack *stack, t_node *new)
 {
 	t_node	*current;
 
@@ -48,10 +48,10 @@ t_stack	*create_stack_bonus(t_stack *stack_a, int number)
 
 	if (!stack_a)
 		return (NULL);
-	node = create_node_bonus(number, stack_a);
+	node = create_node(number, stack_a);
 	if (!node)
 		return (NULL);
-	ft_lstadd_back_bonus(stack_a, node);
+	ft_lstadd_back(stack_a, node);
 	return (stack_a);
 }
 

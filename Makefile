@@ -1,5 +1,5 @@
 NAME = push_swap
-BONUS_NAME = checker_bonus
+BONUS_NAME = checker
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
@@ -27,19 +27,20 @@ SRC =	./swap_operations.c \
 		./ft_strcpy.c\
 
 BONUS_SRC =	./checker_bonus.c\
+			./checker_parsing_bonus.c\
 			./free_stack_bonus.c\
-			./get_next_operatore_bonus.c\
-			./parsing_bonus.c\
+			./ft_split_bonus.c\
 			./handle_stack_bonus.c\
+			./push_operations_bonus.c\
+			./rotation_operations_bonus.c\
+			./rrotate_operations_bonus.c\
+			./swap_operations_bonus.c\
 			./utils_bonus.c\
+			./ft_substr_bonus.c\
+			./args_checker_bonus.c\
 			./disorder_bonus.c\
-			./get_next_operatore_bonus.c\
-			./get_next_ope_utils_bonus.c\
-			./swap_operations.c \
-			./push_operations.c \
-			./rotation_operations.c \
-			./rrotate_operations.c \
-			./ft_strcmp.c\
+			./get_next_op_utils_bonus.c\
+			./get_next_op_bonus.c\
 
 
 BONUS_OBJ = $(BONUS_SRC:.c=.o)

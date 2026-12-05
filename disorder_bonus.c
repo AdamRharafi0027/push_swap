@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 08:30:27 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 08:30:55 by arharafi         ###   ########.fr       */
+/*   Created: 2026/12/05 11:17:29 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/05 11:17:40 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,3 +36,4 @@ float	disorder_check_bonus(t_stack *stack_a)
 	}
 	return ((mistakes / total_pairs) * 100);
 }
+

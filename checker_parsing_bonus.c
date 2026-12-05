@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_bonus.c                                    :+:      :+:    :+:   */
+/*   checker_parsing_bonus.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 20:32:00 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 20:53:38 by arharafi         ###   ########.fr       */
+/*   Created: 2026/12/05 10:51:21 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/05 11:10:57 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	is_duplicated_bonus(t_stack *stack_a)
 	return (0);
 }
 
-static void	helper_atoi_checker_bonus(long number, size_t to_atoi_len,
+static void	helper_atoi_checker(long number, size_t to_atoi_len,
 	char *to_atoi, int *fail_flag)
 {
 	if (number == 0)
@@ -56,7 +56,7 @@ static void	helper_atoi_checker_bonus(long number, size_t to_atoi_len,
 	}
 }
 
-static int	ft_atoi_checker_bonus(char *to_atoi, int *fail_flag)
+static int	ft_atoi_checker(char *to_atoi, int *fail_flag)
 {
 	long	number;
 	size_t	to_atoi_len;
@@ -68,15 +68,48 @@ static int	ft_atoi_checker_bonus(char *to_atoi, int *fail_flag)
 	}
 	to_atoi_len = ft_strlen_bonus(to_atoi);
 	number = ft_atoi_bonus(to_atoi);
-	helper_atoi_checker_bonus(number, to_atoi_len, to_atoi, fail_flag);
+	helper_atoi_checker(number, to_atoi_len, to_atoi, fail_flag);
 	if (*fail_flag == 1)
 		return (0);
 	return (1);
 }
 
-int	parsing_bonus(char *argv, t_stack *stack_a, int *fail_flag)
+static void	is_contain_space(char *argv, char **splited_args,
+	int *fail_flag, t_stack *stack_a)
 {
-	if (ft_atoi_checker_bonus(argv, fail_flag) == 1)
+	size_t	i;
+
+	splited_args = ft_split_bonus(argv, ' ');
+	if (!splited_args || !*splited_args)
+	{
+		*fail_flag = 1;
+		free(splited_args);
+		return ;
+	}
+	i = 0;
+	while (splited_args[i] && *fail_flag == 0)
+	{
+		if (!ft_atoi_checker(splited_args[i], fail_flag))
+			break ;
+		if (!create_stack_bonus(stack_a, (int)ft_atoi_bonus(splited_args[i])))
+			*fail_flag = 1;
+		i++;
+	}
+	i = 0;
+	while (splited_args[i])
+		free(splited_args[i++]);
+	free(splited_args);
+}
+
+int	checker_parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
+{
+	if (ft_strchr_bonus(argv, ' '))
+	{
+		is_contain_space(argv, splited_args, fail_flag, stack_a);
+		if (*fail_flag == 1)
+			return (1);
+	}
+	else if (ft_atoi_checker(argv, fail_flag) == 1)
 	{
 		if (!create_stack_bonus(stack_a, (int)ft_atoi_bonus(argv)))
 			*fail_flag = 1;

@@ -1,16 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_operatore_bonus.c                         :+:      :+:    :+:   */
+/*   get_next_op_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 08:33:04 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 08:55:37 by arharafi         ###   ########.fr       */
+/*   Created: 2026/12/05 11:22:39 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/05 11:22:54 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
+
 
 static char	*free_reminder(char **reminder)
 {
@@ -53,7 +54,7 @@ static char	*get_remin(char *reminder)
 		i++;
 	if (!reminder[i] || !reminder[i + 1])
 		return (NULL);
-	rem = malloc(ft_strlen_bonus(reminder + i + 1) + 1);
+	rem = malloc(ft_strlen(reminder + i + 1) + 1);
 	if (!rem)
 		return (NULL);
 	j = 0;
@@ -74,7 +75,7 @@ static ssize_t	fill_reminder(int fd, char **reminder)
 	if (!buffer)
 		return (-1);
 	bytes = 1;
-	while (bytes > 0 && (!*reminder || !ft_strchr_bonus(*reminder, '\n')))
+	while (bytes > 0 && (!*reminder || !ft_strchr(*reminder, '\n')))
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes <= 0)
@@ -90,7 +91,7 @@ static ssize_t	fill_reminder(int fd, char **reminder)
 	return (bytes);
 }
 
-char	*get_next_operatore_bonus(int fd)
+char	*get_next_op_bonus(int fd)
 {
 	static char	*reminder;
 	char		*line;
