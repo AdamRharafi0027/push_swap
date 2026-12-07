@@ -74,7 +74,7 @@ t_op	*create_node_bonus(char *op)
 	return (node);
 }
 
-t_op	*get_next_operator_bonus(void)
+t_op	*get_next_operator_bonus(t_stack *stack_a, t_stack *stack_b)
 {
 	char	*line;
 	t_op	*top;
@@ -91,7 +91,8 @@ t_op	*get_next_operator_bonus(void)
 		{
 			free_list_bonus(top);
 			free(line);
-			return (NULL);
+			free_all(stack_a, stack_b, 0);
+			exit(1);
 		}
 		ft_lstadd_back_bonus(&top, node);
 		free(line);
@@ -111,7 +112,7 @@ int	main(int argc, char **argv)
 	stack_a = initilize_a();
 	stack_b = initilize_b(stack_a);
 	checker_bonus(argv, stack_a, stack_b);
-	top = get_next_operator_bonus();
+	top = get_next_operator_bonus(stack_a, stack_b);
 	sort_with_operators_bonus(stack_a, stack_b, top);
 	if (is_sorted(stack_a) && stack_b->size == 0)
 		ft_printf(1, "OK\n");

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line_bonus.h"
+#include "get_next_operator_bonus.h"
 
 static char	*clean_stash(char **stash, char *buffer)
 {
@@ -36,27 +36,6 @@ int	has_newline(char *stash)
 	return (0);
 }
 
-static int	ft_tcheck_fd(int fd)
-{
-	char	*buffer;
-	int		read_bytes;
-
-	buffer = malloc(((size_t)BUFFER_SIZE) + 1);
-	if (NULL == buffer)
-		return (1);
-	read_bytes = read(fd, buffer, 0);
-	if (read_bytes == -1)
-	{
-		free(buffer);
-		return (1);
-	}
-	else
-	{
-		free(buffer);
-		return (0);
-	}
-}
-
 static char	*free_stash(char **stash)
 {
 	free(*stash);
@@ -71,7 +50,7 @@ char	*get_next_line(int fd)
 	char		*line;
 	int			bytes_read;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || ft_tcheck_fd(fd))
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (free_stash(&stash));
 	buffer = malloc((size_t)(BUFFER_SIZE) + 1);
 	if (NULL == buffer)

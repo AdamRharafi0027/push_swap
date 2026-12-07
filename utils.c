@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:25:17 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 08:20:13 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 08:13:49 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,9 @@ long	ft_atoi(const char *str)
 			sign *= -1;
 		i++;
 	}
-	while (str[i])
+	while (str[i] >= '0' && str[i] <= '9')
 	{
-		if (str[i] >= '0' && str[i] <= '9')
-			result = result * 10 + (str[i] - '0');
-		else
-			return (0);
+		result = result * 10 + (str[i] - '0');
 		i++;
 	}
 	return (result * sign);

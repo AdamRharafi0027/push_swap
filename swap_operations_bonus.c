@@ -26,8 +26,6 @@ void	sa(t_stack *stack_a)
 	node1->next = node2->next;
 	node2->next = node1;
 	stack_a->top = node2;
-	ft_printf(1, "sa\n");
-	stack_a->op_count.sa++;
 }
 
 void	sb(t_stack *stack_b)
@@ -44,8 +42,6 @@ void	sb(t_stack *stack_b)
 	node1->next = node2->next;
 	node2->next = node1;
 	stack_b->top = node2;
-	ft_printf(1, "sb\n");
-	stack_b->op_count.sb++;
 }
 
 void	ss(t_stack *stack_a, t_stack *stack_b)

@@ -8,19 +8,14 @@ CFLAGS      = -Wall -Wextra -Werror
 PRINTF_DIR  = ./ft_printf
 PRINTF      = $(PRINTF_DIR)/libftprintf.a
 
-# Shared sources
-COMMON_SRC  = ./parsing.c \
+# Mandatory sources
+SRC         = ./parsing.c \
               ./ft_substr.c \
               ./ft_split.c \
               ./utils.c \
-			  ./is_sorted.c \
               ./free_stack.c \
               ./ft_strcmp.c \
               ./handle_stack.c \
-			  is_duplicated.c\
-
-# Mandatory sources
-SRC         = $(COMMON_SRC) \
               ./push_swap.c \
               ./disorder.c \
               ./algo_router.c \
@@ -34,18 +29,27 @@ SRC         = $(COMMON_SRC) \
 			  ./push_operations.c \
 			  ./rotation_operations.c \
 			  ./rrotate_operations.c \
-			  swap_operations.c\
+			  ./swap_operations.c \
+			  ./is_duplicated.c
 
 # Bonus sources
-BONUS_SRC   = $(COMMON_SRC) \
+BONUS_SRC   =./parsing_bonus.c \
+              ./ft_substr_bonus.c \
+              ./ft_split_bonus.c \
+              ./utils_bonus.c \
+			  ./is_sorted_bonus.c \
+              ./free_stack_bonus.c \
+              ./ft_strcmp_bonus.c \
+              ./handle_stack_bonus.c \
               ./push_operations_bonus.c \
               ./rotation_operations_bonus.c \
 			  ./swap_operations_bonus.c \
               ./rrotate_operations_bonus.c \
               ./checker_bonus.c \
               ./get_next_operator_bonus.c \
-              ./get_next_line.c \
-              ./get_next_line_utils.c
+              ./get_next_line_bonus.c \
+			  ./is_duplicated_bonus.c \
+              ./get_next_line_utils_bonus.c
 
 OBJ         = $(SRC:.c=.o)
 BONUS_OBJ   = $(BONUS_SRC:.c=.o)
@@ -62,6 +66,10 @@ bonus: $(BONUS_NAME)
 
 $(BONUS_NAME): $(BONUS_OBJ) $(PRINTF)
 	$(CC) $(CFLAGS) $(BONUS_OBJ) $(PRINTF) -o $(BONUS_NAME)
+
+$(OBJ): push_swap.h utils.h
+
+$(BONUS_OBJ): get_next_operator_bonus.h
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

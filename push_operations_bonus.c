@@ -24,7 +24,6 @@ void	pa(t_stack *stack_b, t_stack *stack_a)
 	stack_a->top = node1;
 	stack_a->size++;
 	stack_b->size--;
-	stack_a->op_count.pa++;
 }
 
 void	pb(t_stack *stack_a, t_stack *stack_b)
@@ -39,5 +38,4 @@ void	pb(t_stack *stack_a, t_stack *stack_b)
 	stack_b->top = node1;
 	stack_b->size++;
 	stack_a->size--;
-	stack_b->op_count.pb++;
 }

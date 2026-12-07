@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "get_next_operator_bonus.h"
 
 static t_node	*get_prev_last_node(t_stack *stack_a)
 {
@@ -34,7 +34,6 @@ void	rra(t_stack	*stack_a)
 	stack_a->top = prev_last->next;
 	prev_last->next = NULL;
 	stack_a->top->next = current;
-	stack_a->op_count.rra++;
 }
 
 void	rrb(t_stack	*stack_b)
@@ -49,7 +48,6 @@ void	rrb(t_stack	*stack_b)
 	stack_b->top = prev_last->next;
 	prev_last->next = NULL;
 	stack_b->top->next = current;
-	stack_b->op_count.rrb++;
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b)

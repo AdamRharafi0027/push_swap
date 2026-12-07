@@ -34,7 +34,6 @@ void	ra(t_stack *stack_a)
 	stack_a->top = current->next;
 	last->next = current;
 	current->next = NULL;
-	stack_a->op_count.ra++;
 }
 
 void	rb(t_stack *stack_b)
@@ -49,7 +48,6 @@ void	rb(t_stack *stack_b)
 	stack_b->top = current->next;
 	last->next = current;
 	current->next = NULL;
-	stack_b->op_count.rb++;
 }
 
 void	rr(t_stack *stack_a, t_stack *stack_b)

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_operator_bonus.h"
+#include "push_swap.h"
 
 static t_node	*get_last_node(t_stack *stack_a)
 {
