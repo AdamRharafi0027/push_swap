@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:30:55 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:26:50 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,8 @@ int		is_sorted(t_stack *stack_a);
 float	disorder_check(t_stack *stack_a);
 char	*disorder_send(t_stack *stack_a, t_stack *stack_b);
 // =========== ARGS Checker Function =========== //
-void	args_checker(t_stack *stack_a, t_stack *stack_b, char **splited_args);
+void	args_checker(t_stack *stack_a, t_stack *stack_b, char **splited_args,
+			int *is_bench);
 // =========== Algo Router Function =========== //
 void	algo_router(char *flag, t_stack *stack_a, t_stack *stack_b);
 // =========== Helper Function =========== //

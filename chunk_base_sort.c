@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:45:21 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 06:54:57 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:35:48 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,27 +69,36 @@ static int	ft_sqrt(int n)
 	return (i - 1);
 }
 
-void	chunk_based(t_stack *stack_a, t_stack *stack_b)
+static void	push_chunk(t_stack *stack_a, t_stack *stack_b,
+		int min, int max)
 {
 	int	size;
+
+	size = stack_a->size;
+	while (size)
+	{
+		if (stack_a->top->index >= min && stack_a->top->index <= max)
+			pb(stack_a, stack_b);
+		else
+			ra(stack_a);
+		size--;
+	}
+}
+
+void	chunk_based(t_stack *stack_a, t_stack *stack_b)
+{
 	int	min;
 	int	max;
 	int	chunk;
 
+	if (disorder_check(stack_a) == 0)
+		return ;
 	chunk = ft_sqrt(stack_a->size);
 	min = 0;
 	max = chunk - 1;
 	while (stack_a->top)
 	{
-		size = stack_a->size;
-		while (size)
-		{
-			if (stack_a->top->index >= min && stack_a->top->index <= max)
-				pb(stack_a, stack_b);
-			else
-				ra(stack_a);
-			size--;
-		}
+		push_chunk(stack_a, stack_b, min, max);
 		min += chunk;
 		max += chunk;
 	}

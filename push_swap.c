@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 09:08:50 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:30:51 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ static void	push_swap(char **argv, int *is_bench,
 		}
 		i++;
 	}
-	args_checker(stack_a, stack_b, splited_args);
+	args_checker(stack_a, stack_b, splited_args, is_bench);
 	free(splited_args);
 }
 
@@ -116,11 +116,6 @@ int	main(int argc, char **argv)
 	ft_strcpy(strategy, "");
 	is_bench = 0;
 	push_swap(argv, &is_bench, stack_a, stack_b);
-	if (stack_a->size == 1)
-	{
-		free_all(stack_a, stack_b);
-		return (1);
-	}
 	n = disorder_check(stack_a);
 	set_index(stack_a);
 	second_arg_check(argv, strategy, stack_a, stack_b);

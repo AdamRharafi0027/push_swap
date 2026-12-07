@@ -56,5 +56,7 @@ float	disorder_check(t_stack *stack_a)
 		}
 		node = node->next;
 	}
+	if (total_pairs == 0)
+		return (0);
 	return ((mistakes / total_pairs) * 100);
 }
