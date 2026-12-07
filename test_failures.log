@@ -1,0 +1,53 @@
+FAILED: Makefile does not relink
+  reason: 'make -n' still wants to compile (relink, or binaries older than sources)
+  cmd: make -n
+
+FAILED (bulk): --bench <default> : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench  -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED: --bench <default> : disorder, strategy, complexity, totals, per-op counts (1/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --simple : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'simple' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --simple -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED: --bench --simple : disorder, strategy, complexity, totals, per-op counts (1/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --medium : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'medium' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --medium -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED: --bench --medium : disorder, strategy, complexity, totals, per-op counts (1/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --complex : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'complex' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --complex -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED: --bench --complex : disorder, strategy, complexity, totals, per-op counts (1/7 failed)
+  reason: 
+  cmd: 
+
+FAILED (bulk): --bench --adaptive : disorder, strategy, complexity, totals, per-op counts
+  case: -12 -9 -6 -3 0 3 6 9 12 15
+  reason: no disorder percentage with 2 decimals (like 12.34%); strategy name 'adaptive' not found in bench output; complexity class not found in bench output; no 'total' operations line; count of sa missing; count of sb missing; count of ss missing; count of pa missing; count of pb missing; count of ra missing; count of rb missing; count of rr missing; count of rra missing; count of rrb missing; count of rrr missing; 
+  cmd: ./push_swap --bench --adaptive -12 -9 -6 -3 0 3 6 9 12 15
+
+FAILED: --bench --adaptive : disorder, strategy, complexity, totals, per-op counts (1/7 failed)
+  reason: 
+  cmd: 
+
+FAILED: --bench on sorted input still prints the report
+  reason: stderr is empty
+  cmd: ./push_swap --bench 1 2 3
+

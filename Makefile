@@ -17,6 +17,7 @@ COMMON_SRC  = ./parsing.c \
               ./free_stack.c \
               ./ft_strcmp.c \
               ./handle_stack.c \
+			  is_duplicated.c\
 
 # Mandatory sources
 SRC         = $(COMMON_SRC) \
@@ -33,7 +34,7 @@ SRC         = $(COMMON_SRC) \
 			  ./push_operations.c \
 			  ./rotation_operations.c \
 			  ./rrotate_operations.c \
-			  swap_operations.c
+			  swap_operations.c\
 
 # Bonus sources
 BONUS_SRC   = $(COMMON_SRC) \

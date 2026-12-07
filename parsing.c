@@ -6,32 +6,30 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:31:30 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:08:55 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_duplicated(t_stack *stack_a)
+static int	number_length(long num)
 {
-	t_node	*node;
-	t_node	*current;
+	int	count;
 
-	if (!stack_a)
-		return (0);
-	node = stack_a->top;
-	while (node)
+	count = 0;
+	if (num < 0)
 	{
-		current = node->next;
-		while (current)
-		{
-			if (node->num == current->num)
-				return (1);
-			current = current->next;
-		}
-		node = node->next;
+		count++;
+		num = -num;
 	}
-	return (0);
+	if (num == 0)
+		return (1);
+	while (num != 0)
+	{
+		count++;
+		num /= 10;
+	}
+	return (count);
 }
 
 static void	helper_atoi_checker(long number, size_t to_atoi_len,
@@ -46,6 +44,11 @@ static void	helper_atoi_checker(long number, size_t to_atoi_len,
 			*fail_flag = 1;
 			return ;
 		}
+		*fail_flag = 1;
+		return ;
+	}
+	if (number_length(number) < (long)to_atoi_len)
+	{
 		*fail_flag = 1;
 		return ;
 	}
@@ -112,7 +115,10 @@ int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
 	else if (ft_atoi_checker(argv, fail_flag) == 1)
 	{
 		if (!create_stack(stack_a, (int)ft_atoi(argv)))
+		{
 			*fail_flag = 1;
+			return (1);
+		}
 	}
 	return (0);
 }
