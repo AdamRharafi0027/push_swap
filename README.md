@@ -107,9 +107,38 @@ and if there is a bench flag then display the benchmark that contain the :
 3. total operators
 4. and each operator how many time used
 
-### CHECKER ALGORITHM (BONUS)
+### CHECKER PROGRAM (BONUS)
 
-...
+The checker program is the bonus part of the Push_swap project. It's purpose is to verify whether a swquence of operations correctly sorts a stack.
+
+#### HOW IT WORKS
+1. It recieves a list of integers as arguments.
+2. It reads instructions from standard iput(stdin).
+3. It executes each instruction on the stack using the available operations.
+4. Once all istructions have been executed, it checks the final state of the stacks.
+#### Output
+- OK - Stack A is sorted in ascendig order and Stack b is empty.
+- KO - the stacks are not in the exepted final state.
+- Error - Invalid argumets or an invalid instruction are detected
+#### Usage
+```
+./checker 4 2 3 1
+
+The checker waits for istructions through standard input. You can provide them manually:
+
+./checker 4 2 3 1
+sa
+ra
+pb
+
+or test it together with push_swap :
+
+ARG="4 2 3 1"
+./push_swap $ARG | ./checker $ARG
+
+Expected output :
+OK
+```
 
 ## AI USAGE
 we used ai to explain the push swap subject and the algorithms and the time and space complexity and how to calculate them .
