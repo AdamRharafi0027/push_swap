@@ -6,14 +6,13 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 16:00:37 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:39:09 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
 # include "utils.h"

@@ -6,15 +6,15 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 09:08:55 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:48:02 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	number_length(long num)
+static long	number_length(long num)
 {
-	int	count;
+	long	count;
 
 	count = 0;
 	if (num < 0)

@@ -8,7 +8,6 @@ CFLAGS      = -Wall -Wextra -Werror
 PRINTF_DIR  = ./ft_printf
 PRINTF      = $(PRINTF_DIR)/libftprintf.a
 
-# Mandatory sources
 SRC         = ./parsing.c \
               ./ft_substr.c \
               ./ft_split.c \
@@ -21,7 +20,7 @@ SRC         = ./parsing.c \
               ./algo_router.c \
               ./args_checker.c \
               ./radix_sort.c \
-              ./chunk_base_sort.c \
+              ./chunk_based_sort.c \
               ./selection_sort.c \
               ./benchmark.c \
               ./ft_strlcat.c \
@@ -32,7 +31,6 @@ SRC         = ./parsing.c \
 			  ./swap_operations.c \
 			  ./is_duplicated.c
 
-# Bonus sources
 BONUS_SRC   =./parsing_bonus.c \
               ./ft_substr_bonus.c \
               ./ft_split_bonus.c \
@@ -67,13 +65,12 @@ bonus: $(BONUS_NAME)
 $(BONUS_NAME): $(BONUS_OBJ) $(PRINTF)
 	$(CC) $(CFLAGS) $(BONUS_OBJ) $(PRINTF) -o $(BONUS_NAME)
 
-$(OBJ): push_swap.h utils.h
-
-$(BONUS_OBJ): get_next_operator_bonus.h
-
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(OBJ): push_swap.h utils.h
+
+$(BONUS_OBJ): get_next_operator_bonus.h
 clean:
 	rm -f $(OBJ) $(BONUS_OBJ)
 	$(MAKE) -C $(PRINTF_DIR) clean

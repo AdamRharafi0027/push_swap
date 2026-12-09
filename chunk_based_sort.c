@@ -1,38 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chunk_base_sort.c                                  :+:      :+:    :+:   */
+/*   chunk_based_sort.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:45:21 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 09:35:48 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:29:58 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	find_position(t_node *list)
+int	find_position(t_node *list, int max_index)
 {
-	t_node	*corrent;
 	int		max_position;
-	int		max_index;
 
-	corrent = list;
-	max_index = 0;
+	max_position = 0;
 	while (list)
 	{
-		if (list->index > max_index)
-			max_index = list->index;
-		list = list->next;
-	}
-	max_position = 0;
-	while (corrent)
-	{
-		if (max_index == corrent->index)
+		if (max_index == list->index)
 			return (max_position);
 		max_position++;
-		corrent = corrent->next;
+		list = list->next;
 	}
 	return (max_position);
 }
@@ -40,10 +30,12 @@ int	find_position(t_node *list)
 void	pb_chunk_based(t_stack *stack_a, t_stack *stack_b)
 {
 	int	position;
+	int	max_index;
 
+	max_index = stack_a->size + stack_b->size - 1;
 	while (stack_b->top)
 	{
-		position = find_position(stack_b->top);
+		position = find_position(stack_b->top, max_index);
 		if (position <= stack_b->size / 2)
 		{
 			while (position-- > 0)
@@ -56,6 +48,7 @@ void	pb_chunk_based(t_stack *stack_a, t_stack *stack_b)
 				rrb(stack_b);
 		}
 		pa(stack_b, stack_a);
+		max_index--;
 	}
 }
 
@@ -73,12 +66,22 @@ static void	push_chunk(t_stack *stack_a, t_stack *stack_b,
 		int min, int max)
 {
 	int	size;
+	int	middle;
 
 	size = stack_a->size;
+	middle = (max + min) / 2 ;
 	while (size)
 	{
 		if (stack_a->top->index >= min && stack_a->top->index <= max)
-			pb(stack_a, stack_b);
+		{
+			if (stack_a->top->index < middle)
+			{
+				pb(stack_a, stack_b);
+				rb(stack_b);
+			}
+			else
+				pb(stack_a, stack_b);
+		}
 		else
 			ra(stack_a);
 		size--;

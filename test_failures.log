@@ -1,4 +1,0 @@
-FAILED: Makefile does not relink
-  reason: 'make -n' still wants to compile (relink, or binaries older than sources)
-  cmd: make -n
-

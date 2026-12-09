@@ -139,13 +139,11 @@ ARG="4 2 3 1"
 Expected output :
 OK
 ```
-
 ## AI USAGE
 we used ai to explain the push swap subject and the algorithms and the time and space complexity and how to calculate them .
 
 ---
-
-<h3 style="color: #08f8d0; ">
+<h3 style="color: #08f8d0;">
     Created by Adam RHARAFI & Mouad AJNAOU | 1337/42
 </h3>
 

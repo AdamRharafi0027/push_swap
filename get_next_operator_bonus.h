@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:39:23 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 15:59:25 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:39:11 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # define BUFFER_SIZE 2
 
-# include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
 # include "ft_printf/ft_printf.h"
