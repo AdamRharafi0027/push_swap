@@ -120,6 +120,35 @@ The checker program is the bonus part of the Push_swap project. It's purpose is 
 - OK - Stack A is sorted in ascendig order and Stack b is empty.
 - KO - the stacks are not in the exepted final state.
 - Error - Invalid argumets or an invalid instruction are detected
+
+### Algorithm Selection and Justification
+
+In our Push_swap project, we use different sorting algorithms depending on the input size. We chose them based on their complexity and how easy they are to implement using two stacks (stack A and stack B).
+
+Simple – O(n²): Selection Sort
+
+We chose Selection Sort because it is simple and easy to work with two stacks. It is suitable for small numbers of elements.
+
+Medium – O(n√n): Chunk-Based Sort
+
+We used the Chunk-Based approach to divide the numbers into smaller groups. This makes sorting easier and helps reduce the number of operations.
+
+Complex – O(n log n): Radix Sort
+
+We chose Radix Sort because it works well with large inputs. It sorts numbers bit by bit and gives good performance without comparing every element.
+
+Adaptive Strategy
+
+Our program can choose the algorithm depending on the disorder result :
+
+>Low disorder: if disorder < 0.2, we chose the Selection Sort O(n2) time.
+
+>Medium disorder: if 0.2 ≤ disorder < 0.5, we chose the Chunk-Based Sort
+O(n√n) time.
+
+>High disorder: if disorder ≥ 0.5,we chose the Radix Sort O(n log n)
+time.
+
 #### Usage
 ```
 ./checker 4 2 3 1
