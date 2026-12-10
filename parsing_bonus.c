@@ -6,17 +6,19 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:31:30 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:11:09 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_operator_bonus.h"
 
-static int	number_length(long num)
+static long	number_length(long num, char *to_atoi)
 {
-	int	count;
+	long	count;
 
 	count = 0;
+	if (to_atoi && to_atoi[0] == '+')
+		count++;
 	if (num < 0)
 	{
 		count++;
@@ -47,7 +49,7 @@ static void	helper_atoi_checker(long number, size_t to_atoi_len,
 		*fail_flag = 1;
 		return ;
 	}
-	if (number_length(number) < (long)to_atoi_len)
+	if (number_length(number, to_atoi) < (long)to_atoi_len)
 	{
 		*fail_flag = 1;
 		return ;

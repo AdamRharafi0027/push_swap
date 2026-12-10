@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 10:08:14 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/07 06:48:48 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/10 09:37:01 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ char	*extract_line(char *stash)
 		newline = 1;
 	line = malloc(i + newline);
 	if (NULL == line)
-		return (NULL);
+		return (free(stash), NULL);
 	i = 0;
 	k = 0;
 	while (stash[i] && stash[i] != '\n')
