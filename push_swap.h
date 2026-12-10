@@ -94,4 +94,8 @@ void	benchmark(float disorder_num, char *strategy,
 // =========== Handle Stack Functions =========== //
 t_stack	*initilize_a(void);
 t_stack	*initilize_b(t_stack *stack_a);
+// ======== hard code functions ======
+char	*hard_code_sort(t_stack *stack_a, t_stack *stack_b);
+void	sort_three(t_stack *stack_a);
+void	sort_five(t_stack *stack_a, t_stack *stack_b);
 #endif
