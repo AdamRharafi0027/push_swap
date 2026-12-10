@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/10 10:28:07 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:54:54 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static long	number_length(long num, char *to_atoi)
 	long	count;
 
 	count = 0;
-	if (to_atoi && to_atoi[0] == '+')
+	if ((to_atoi && to_atoi[0] == '+'))
 		count++;
 	if (num < 0)
 	{
@@ -39,9 +39,10 @@ static void	helper_atoi_checker(long number, size_t to_atoi_len,
 {
 	if (number == 0)
 	{
-		if (to_atoi_len == 1)
+		if (to_atoi_len == 1 || to_atoi_len == 2)
 		{
-			if (ft_isdigit(to_atoi[0]))
+			if (ft_isdigit(to_atoi[0])
+				|| (to_atoi[0] == '+' && to_atoi[1] == '0'))
 				return ;
 			*fail_flag = 1;
 			return ;
