@@ -13,7 +13,7 @@
 #ifndef GET_NEXT_OPERATOR_BONUS_H
 # define GET_NEXT_OPERATOR_BONUS_H
 
-# define BUFFER_SIZE 2
+# define BUFFER_SIZE 1
 
 # include <stdlib.h>
 # include <limits.h>

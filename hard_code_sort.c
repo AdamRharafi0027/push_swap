@@ -12,38 +12,34 @@
 
 #include "push_swap.h"
 
-
 void	sort_three(t_stack *stack_a)
 {
 	t_node	*first;
-	t_node	*second;
 	t_node	*third;
 
 	first = stack_a->top;
-	second = first->next;
-	third = second->next;
-	if (first->index > second->index
-		&& second->index > third->index)
+	third = first->next->next;
+	if (first->index > first->next->index
+		&& first->next->index > third->index)
 	{
 		sa(stack_a);
 		rra(stack_a);
 	}
-	else if (first->index > second->index
+	else if (first->index > first->next->index
 		&& first->index > third->index)
 		ra(stack_a);
-	else if (second->index > third->index
+	else if (first->next->index > third->index
 		&& first->index < third->index)
 	{
 		sa(stack_a);
 		ra(stack_a);
 	}
-	else if (second->index > third->index
+	else if (first->next->index > third->index
 		&& first->index > third->index)
 		rra(stack_a);
-	else if (first->index > second->index)
+	else if (first->index > first->next->index)
 		sa(stack_a);
 }
-
 
 int	find_min_position(t_stack *stack)
 {
