@@ -28,6 +28,7 @@ SRC         = ./parsing.c \
 			  ./push_operations.c \
 			  ./rotation_operations.c \
 			  ./rrotate_operations.c \
+			  ./hard_code_sort.c \
 			  ./swap_operations.c \
 			  ./is_duplicated.c
 
