@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:59:39 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:30:53 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/11 19:22:39 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,8 @@
 
 # include "push_swap.h"
 
-long	ft_atoi(const char *str);
+long	ft_atoi(const char *str, int *fail_flag);
 size_t	ft_strlen(const char *s);
-int		ft_isalpha(int c);
-int		ft_isdigit(int c);
 char	*ft_strchr(const char *s, int c);
 
 #endif
