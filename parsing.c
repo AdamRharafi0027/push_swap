@@ -6,32 +6,39 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:31:30 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:34:43 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_duplicated(t_stack *stack_a)
+static long	number_length(long num, char *to_atoi)
 {
-	t_node	*node;
-	t_node	*current;
+	long	count;
+	int		i;
 
-	if (!stack_a)
-		return (0);
-	node = stack_a->top;
-	while (node)
+	count = 0;
+	i = 0;
+	if ((to_atoi && to_atoi[0] == '+'))
+		count++;
+	while (to_atoi[i] == '0')
 	{
-		current = node->next;
-		while (current)
-		{
-			if (node->num == current->num)
-				return (1);
-			current = current->next;
-		}
-		node = node->next;
+		i++;
+		count++;
 	}
-	return (0);
+	if (num < 0)
+	{
+		count++;
+		num = -num;
+	}
+	if (num == 0)
+		return (1);
+	while (num != 0)
+	{
+		count++;
+		num /= 10;
+	}
+	return (count);
 }
 
 static void	helper_atoi_checker(long number, size_t to_atoi_len,
@@ -39,13 +46,19 @@ static void	helper_atoi_checker(long number, size_t to_atoi_len,
 {
 	if (number == 0)
 	{
-		if (to_atoi_len == 1)
+		if (to_atoi_len == 1 || to_atoi_len == 2)
 		{
-			if (ft_isdigit(to_atoi[0]))
+			if (ft_isdigit(to_atoi[0])
+				|| (to_atoi[0] == '+' && to_atoi[1] == '0'))
 				return ;
 			*fail_flag = 1;
 			return ;
 		}
+		*fail_flag = 1;
+		return ;
+	}
+	if (number_length(number, to_atoi) < (long)to_atoi_len)
+	{
 		*fail_flag = 1;
 		return ;
 	}
@@ -112,7 +125,10 @@ int	parsing(char *argv, t_stack *stack_a, int *fail_flag, char **splited_args)
 	else if (ft_atoi_checker(argv, fail_flag) == 1)
 	{
 		if (!create_stack(stack_a, (int)ft_atoi(argv)))
+		{
 			*fail_flag = 1;
+			return (1);
+		}
 	}
 	return (0);
 }

@@ -17,7 +17,9 @@ char	*disorder_send(t_stack *stack_a, t_stack *stack_b)
 	int	disorder;
 
 	disorder = disorder_check(stack_a);
-	if (disorder < 20)
+	if (stack_a->size == 3 || stack_a->size == 5)
+		return (hard_code_sort(stack_a, stack_b));
+	else if (disorder < 20)
 	{
 		algo_router("--simple", stack_a, stack_b);
 		return ("adaptive / O(n^2)");
@@ -56,5 +58,7 @@ float	disorder_check(t_stack *stack_a)
 		}
 		node = node->next;
 	}
+	if (total_pairs == 0)
+		return (0);
 	return ((mistakes / total_pairs) * 100);
 }

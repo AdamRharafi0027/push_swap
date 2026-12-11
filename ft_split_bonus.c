@@ -6,11 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 11:52:28 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 11:13:57 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:01:23 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
 static unsigned int	ft_is_sep(char c, char sep)
 {
@@ -57,7 +57,7 @@ static void	*ft_free_all(char **dest, size_t size)
 	return (NULL);
 }
 
-char	**ft_split_bonus(char const *s, char c)
+char	**ft_split(char const *s, char c)
 {
 	size_t	i;
 	size_t	j;
@@ -74,7 +74,7 @@ char	**ft_split_bonus(char const *s, char c)
 	{
 		while (s[j] && ft_is_sep(s[j], c))
 			j++;
-		dest[i] = ft_substr_bonus(s, j, ft_count_words(s, c, j));
+		dest[i] = ft_substr(s, j, ft_count_words(s, c, j));
 		if (!dest[i])
 			return (ft_free_all(dest, i));
 		j += ft_count_words(s, c, j) + 1;

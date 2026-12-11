@@ -5,89 +5,120 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 10:38:26 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 20:50:50 by arharafi         ###   ########.fr       */
+/*   Created: 2026/11/21 08:06:19 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/06 14:12:57 by majnaou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
-static void	free_all(t_stack *stack_a, t_stack *stack_b)
+static void	free_all(t_stack *stack_a, t_stack *stack_b, int check)
 {
-	free_stack_bonus(&stack_a);
-	free_stack_bonus(&stack_b);
+	if (check == 1)
+		ft_printf(2, "Error\n");
+	free_stack(&stack_a);
+	free_stack(&stack_b);
 }
 
-static void	checker(char **argv, t_stack *stack_a, t_stack *stack_b)
+static void	checker_bonus(char **argv,
+	t_stack *stack_a, t_stack *stack_b)
 {
 	int		i;
 	int		fail_flag;
 	char	**splited_args;
 
-	splited_args = NULL;
 	i = 1;
 	fail_flag = 0;
+	splited_args = NULL;
 	while (argv[i])
 	{
-		checker_parsing(argv[i], stack_a, &fail_flag, splited_args);
+		parsing(argv[i], stack_a, &fail_flag, splited_args);
 		if (fail_flag == 1)
 		{
-			ft_printf(2, "Error\n");
-			free_all(stack_a, stack_b);
+			free_all(stack_a, stack_b, 1);
 			free(splited_args);
 			exit (1);
 		}
 		i++;
 	}
-	args_checker_bonus(stack_a, stack_b, splited_args);
+	if (is_duplicated(stack_a))
+	{
+		free_all(stack_a, stack_b, 1);
+		exit(1);
+	}
 	free(splited_args);
 }
 
-
-int	is_valid_operator(char *operator)
+t_op	*create_node_bonus(char *op)
 {
-	size_t	operator_len;
+	t_op	*node;
+	char	*str;
 
-	operator_len = ft_strlen_bonus(operator);
-	if (!ft_strncmp_bonus(operator, "sa", operator_len))
+	node = malloc(sizeof(t_op));
+	if (NULL == node)
+		return (NULL);
+	if (check_operator_bonus(op) == 1)
 	{
-
+		ft_printf(2, "Error\n");
+		free(node);
+		return (NULL);
 	}
+	str = ft_strdup(op);
+	if (str == NULL)
+	{
+		free(node);
+		return (NULL);
+	}
+	node->op = str;
+	node->next = NULL;
+	return (node);
+}
+
+t_op	*get_next_operator_bonus(t_stack *stack_a, t_stack *stack_b)
+{
+	char	*line;
+	t_op	*top;
+	t_op	*node;
+
+	top = NULL;
+	while (1)
+	{
+		line = get_next_line(0);
+		if (!line)
+			break ;
+		node = create_node_bonus(line);
+		if (node == NULL)
+		{
+			free_list_bonus(top);
+			free(line);
+			free_all(stack_a, stack_b, 0);
+			exit(1);
+		}
+		ft_lstadd_back_bonus(&top, node);
+		free(line);
+		line = NULL;
+	}
+	return (top);
 }
 
 int	main(int argc, char **argv)
 {
-	t_stack		*stack_a;
-	t_stack		*stack_b;
-	t_node		*current;
-	char		*line;
-	t_operators	**operators;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
+	t_op	*top;
 
-	if (argc <= 2)
-		return (1);
-	stack_a = initilize_a_bonus();
-	stack_b = initilize_b_bonus(stack_a);
-	checker(argv, stack_a, stack_b);
-	if (stack_a->size == 1)
-	{
-		free_all(stack_a, stack_b);
-		return (1);
-	}
-
-	current = stack_a->top;
-	ft_printf(1, "============> Stack Size <============ : %d\n", stack_a->size);
-	while (current)
-	{
-		ft_printf(1, "Stack Num : %d\n", current->num);
-		current = current->next;
-	}
-
-	while ((line = get_next_op_bonus(0)))
-	{
-		ft_printf(1, "line : %s", line);
-		free(line);
-	}
-
-
-	free_all(stack_a, stack_b);
+	if (argc == 1)
+		return (0);
+	stack_a = initilize_a();
+	stack_b = initilize_b(stack_a);
+	checker_bonus(argv, stack_a, stack_b);
+	top = get_next_operator_bonus(stack_a, stack_b);
+	sort_with_operators_bonus(stack_a, stack_b, top);
+	if (is_sorted(stack_a) && stack_b->size == 0)
+		ft_printf(1, "OK\n");
+	else
+		ft_printf(1, "KO\n");
+	free_all(stack_a, stack_b, 0);
+	free_list_bonus(top);
+	return (0);
 }

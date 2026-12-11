@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 09:56:15 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/03 10:26:17 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:35:36 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,10 @@ void	radix_algorithm(t_stack *stack_a, t_stack *stack_b)
 	int	n_of_bits;
 	int	size;
 
+	if (disorder_check(stack_a) == 0)
+	{
+		return ;
+	}
 	n_of_bits = calculate_bits(stack_a->size);
 	bits = 0;
 	while (bits < n_of_bits)

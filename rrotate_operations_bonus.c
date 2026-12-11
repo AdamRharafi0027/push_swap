@@ -5,12 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 06:39:00 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 10:46:50 by arharafi         ###   ########.fr       */
+/*   Created: 2026/12/07 06:42:03 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/07 06:42:04 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
 static t_node	*get_prev_last_node(t_stack *stack_a)
 {
@@ -22,7 +22,7 @@ static t_node	*get_prev_last_node(t_stack *stack_a)
 	return (node);
 }
 
-void	rra_bonus(t_stack	*stack_a)
+void	rra(t_stack	*stack_a)
 {
 	t_node	*current;
 	t_node	*prev_last;
@@ -36,7 +36,7 @@ void	rra_bonus(t_stack	*stack_a)
 	stack_a->top->next = current;
 }
 
-void	rrb_bonus(t_stack	*stack_b)
+void	rrb(t_stack	*stack_b)
 {
 	t_node	*current;
 	t_node	*prev_last;
@@ -50,8 +50,8 @@ void	rrb_bonus(t_stack	*stack_b)
 	stack_b->top->next = current;
 }
 
-void	rrr_bonus(t_stack *stack_a, t_stack *stack_b)
+void	rrr(t_stack *stack_a, t_stack *stack_b)
 {
-	rra_bonus(stack_a);
-	rrb_bonus(stack_b);
+	rra(stack_a);
+	rrb(stack_b);
 }

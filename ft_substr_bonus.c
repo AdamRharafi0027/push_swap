@@ -6,11 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 08:01:53 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 11:14:42 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 08:02:05 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
 static size_t	ft_min(size_t n1, size_t n2)
 {
@@ -19,7 +19,7 @@ static size_t	ft_min(size_t n1, size_t n2)
 	return (n2);
 }
 
-char	*ft_substr_bonus(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	size_t			i;
 	size_t			s_len;
@@ -28,7 +28,7 @@ char	*ft_substr_bonus(char const *s, unsigned int start, size_t len)
 
 	if (!s)
 		return (NULL);
-	s_len = ft_strlen_bonus(s);
+	s_len = ft_strlen(s);
 	if (start >= s_len)
 		actual_len = 0;
 	else

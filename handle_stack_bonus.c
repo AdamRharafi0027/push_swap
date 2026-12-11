@@ -6,11 +6,11 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:28:29 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 11:14:17 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:36:39 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
 static t_node	*create_node(int number, t_stack *stack_a)
 {
@@ -42,7 +42,7 @@ static void	ft_lstadd_back(t_stack *stack, t_node *new)
 	}
 }
 
-t_stack	*create_stack_bonus(t_stack *stack_a, int number)
+t_stack	*create_stack(t_stack *stack_a, int number)
 {
 	t_node	*node;
 
@@ -55,7 +55,7 @@ t_stack	*create_stack_bonus(t_stack *stack_a, int number)
 	return (stack_a);
 }
 
-t_stack	*initilize_a_bonus(void)
+t_stack	*initilize_a(void)
 {
 	t_stack	*stack_a;
 
@@ -67,14 +67,14 @@ t_stack	*initilize_a_bonus(void)
 	return (stack_a);
 }
 
-t_stack	*initilize_b_bonus(t_stack *stack_a)
+t_stack	*initilize_b(t_stack *stack_a)
 {
 	t_stack	*stack_b;
 
 	stack_b = malloc(sizeof(t_stack));
 	if (!stack_b)
 	{
-		free_stack_bonus(&stack_a);
+		free_stack(&stack_a);
 		exit (1);
 	}
 	stack_b->top = NULL;

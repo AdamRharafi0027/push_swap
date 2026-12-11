@@ -6,13 +6,13 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 07:05:01 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 11:03:23 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:01:00 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
-void	free_stack_bonus(t_stack **stack)
+void	free_stack(t_stack **stack)
 {
 	t_node	*current;
 	t_stack	*stk;

@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   utils_bonus.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:25:17 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 10:53:56 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/11/24 08:13:49 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
-size_t	ft_strlen_bonus(const char *s)
+size_t	ft_strlen(const char *s)
 {
 	size_t	i;
 
@@ -22,12 +22,12 @@ size_t	ft_strlen_bonus(const char *s)
 	return (i);
 }
 
-int	ft_isdigit_bonus(int c)
+int	ft_isdigit(int c)
 {
 	return ((c >= '0' && c <= '9'));
 }
 
-long	ft_atoi_bonus(const char *str)
+long	ft_atoi(const char *str)
 {
 	size_t	i;
 	long	result;
@@ -52,17 +52,17 @@ long	ft_atoi_bonus(const char *str)
 	return (result * sign);
 }
 
-int	ft_isalpha_bonus(int c)
+int	ft_isalpha(int c)
 {
 	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
 }
 
-char	*ft_strchr_bonus(const char *s, int c)
+char	*ft_strchr(const char *s, int c)
 {
 	size_t	i;
 
 	i = 0;
-	while (i < ft_strlen_bonus(s) + 1)
+	while (i < ft_strlen(s) + 1)
 	{
 		if ((unsigned char)s[i] == (unsigned char)c)
 			return ((char *)&s[i]);

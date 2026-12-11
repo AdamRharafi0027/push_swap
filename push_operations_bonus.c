@@ -5,14 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 06:36:05 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/05 10:46:10 by arharafi         ###   ########.fr       */
+/*   Created: 2026/12/07 06:41:23 by arharafi          #+#    #+#             */
+/*   Updated: 2026/12/07 06:41:26 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker_bonus.h"
+#include "get_next_operator_bonus.h"
 
-void	pa_bonus(t_stack *stack_b, t_stack *stack_a)
+void	pa(t_stack *stack_b, t_stack *stack_a)
 {
 	t_node	*node1;
 
@@ -26,7 +26,7 @@ void	pa_bonus(t_stack *stack_b, t_stack *stack_a)
 	stack_b->size--;
 }
 
-void	pb_bonus(t_stack *stack_a, t_stack *stack_b)
+void	pb(t_stack *stack_a, t_stack *stack_b)
 {
 	t_node	*node1;
 

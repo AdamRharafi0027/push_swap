@@ -6,14 +6,13 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 08:00:58 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/04 11:30:55 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:04:49 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
 # include "utils.h"
@@ -76,12 +75,12 @@ int		parsing(char *argv, t_stack *stack_a,
 			int *fail_flag, char **splited_args);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		is_duplicated(t_stack *stack_a);
-int		is_sorted(t_stack *stack_a);
 // =========== Disorder Functions =========== //
 float	disorder_check(t_stack *stack_a);
 char	*disorder_send(t_stack *stack_a, t_stack *stack_b);
 // =========== ARGS Checker Function =========== //
-void	args_checker(t_stack *stack_a, t_stack *stack_b, char **splited_args);
+void	args_checker(t_stack *stack_a, t_stack *stack_b, char **splited_args,
+			int *is_bench);
 // =========== Algo Router Function =========== //
 void	algo_router(char *flag, t_stack *stack_a, t_stack *stack_b);
 // =========== Helper Function =========== //
@@ -95,4 +94,8 @@ void	benchmark(float disorder_num, char *strategy,
 // =========== Handle Stack Functions =========== //
 t_stack	*initilize_a(void);
 t_stack	*initilize_b(t_stack *stack_a);
+// ======== hard code functions ======
+char	*hard_code_sort(t_stack *stack_a, t_stack *stack_b);
+void	sort_three(t_stack *stack_a);
+void	sort_five(t_stack *stack_a, t_stack *stack_b);
 #endif
