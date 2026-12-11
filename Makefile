@@ -53,13 +53,20 @@ BONUS_SRC   =./parsing_bonus.c \
 OBJ         = $(SRC:.c=.o)
 BONUS_OBJ   = $(BONUS_SRC:.c=.o)
 
-all: $(NAME)
+all: $(NAME) $(BONUS_NAME)
+
+bonus : $(BONUS_NAME)
+
+mandatory : $(NAME)
 
 $(PRINTF):
 	$(MAKE) -C $(PRINTF_DIR)
 
 $(NAME): $(OBJ) $(PRINTF)
-	$(CC) $(CFLAGS) $(OBJ) $(PRINTF) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJ)  $(PRINTF) -o $(NAME)
+
+$(BONUS_NAME): $(BONUS_OBJ) $(PRINTF)
+	$(CC) $(CFLAGS) $(BONUS_OBJ) $(PRINTF) -o $(BONUS_NAME)
 
 bonus: $(BONUS_NAME)
 
