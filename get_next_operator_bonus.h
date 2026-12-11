@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 06:39:23 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/11 10:04:36 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/11 19:22:44 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,10 +94,8 @@ char	*ft_strjoin(char *s1, char *s2);
 char	*ft_strdup(char *str);
 
 // =========== utils functions ======== //
-long	ft_atoi(const char *str);
+long	ft_atoi(const char *str, int *fail_flag);
 size_t	ft_strlen(const char *s);
-int		ft_isalpha(int c);
-int		ft_isdigit(int c);
 char	*ft_strchr(const char *s, int c);
 
 #endif

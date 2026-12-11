@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 09:25:17 by arharafi          #+#    #+#             */
-/*   Updated: 2026/11/24 08:13:49 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/11 19:15:52 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,20 +22,57 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-int	ft_isdigit(int c)
+static void	max_check(int *sign, long result, int *fail_flag)
 {
-	return ((c >= '0' && c <= '9'));
+	if (*sign == -1)
+	{
+		if (result > 2147483648)
+		{
+			*fail_flag = 1;
+			return ;
+		}
+	}
+	else if (result > INT_MAX)
+	{
+		*fail_flag = 1;
+		return ;
+	}
 }
 
-long	ft_atoi(const char *str)
+static long	ft_atoi_loop(const char *str, size_t i, int *sign,
+		int *fail_flag)
+{
+	long	result;
+
+	result = 0;
+	while (str[i])
+	{
+		if (str[i] >= '0' && str[i] <= '9')
+		{
+			result = result * 10 + (str[i] - '0');
+			max_check(sign, result, fail_flag);
+			if (*fail_flag == 1)
+				return (0);
+			i++;
+		}
+		else
+		{
+			*fail_flag = 1;
+			return (0);
+		}
+	}
+	return (result);
+}
+
+long	ft_atoi(const char *str, int *fail_flag)
 {
 	size_t	i;
 	long	result;
 	int		sign;
 
 	i = 0;
-	result = 0;
 	sign = 1;
+	result = 0;
 	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
 		i++;
 	if (str[i] == '-' || str[i] == '+')
@@ -44,17 +81,15 @@ long	ft_atoi(const char *str)
 			sign *= -1;
 		i++;
 	}
-	while (str[i] >= '0' && str[i] <= '9')
+	if (!ft_strcmp("+", str) || !ft_strcmp("-", str))
 	{
-		result = result * 10 + (str[i] - '0');
-		i++;
+		*fail_flag = 1;
+		return (0);
 	}
+	result = ft_atoi_loop(str, i, &sign, fail_flag);
+	if (*fail_flag == 1)
+		return (0);
 	return (result * sign);
-}
-
-int	ft_isalpha(int c)
-{
-	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
 }
 
 char	*ft_strchr(const char *s, int c)
