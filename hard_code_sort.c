@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   hard_code.sort.c                                   :+:      :+:    :+:   */
+/*   hard_code_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 06:36:05 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/02 15:09:53 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:34:28 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,5 +102,5 @@ char	*hard_code_sort(t_stack *stack_a, t_stack *stack_b)
 		sort_three(stack_a);
 	else if (stack_a->size == 5)
 		sort_five(stack_a, stack_b);
-	return ("constant : O(1)");
+	return ("adaptive / O(1)");
 }

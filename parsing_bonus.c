@@ -6,7 +6,7 @@
 /*   By: arharafi <arharafi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 10:15:37 by arharafi          #+#    #+#             */
-/*   Updated: 2026/12/10 10:11:09 by arharafi         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:34:36 by arharafi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,17 @@
 static long	number_length(long num, char *to_atoi)
 {
 	long	count;
+	int		i;
 
 	count = 0;
-	if (to_atoi && to_atoi[0] == '+')
+	i = 0;
+	if ((to_atoi && to_atoi[0] == '+'))
 		count++;
+	while (to_atoi[i] == '0')
+	{
+		i++;
+		count++;
+	}
 	if (num < 0)
 	{
 		count++;
